@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environmental Science — Complete Notes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --forest: #1a3a1a;
+    --leaf: #2d6a2d;
+    --sage: #4a8a4a;
+    --mint: #a8d5a8;
+    --pale: #e8f5e8;
+    --earth: #5a3e1a;
+    --soil: #8a6a3a;
+    --sand: #d4b896;
+    --cream: #faf6f0;
+    --parch: #f2ead8;
+    --parch2: #e8dfc8;
+    --sky: #1a4a6a;
+    --water: #2d7aaa;
+    --mist: #a8d0e8;
+    --pale-sky: #e8f2f8;
+    --rust: #8a3a1a;
+    --amber: #c86a1a;
+    --gold: #d4a830;
+    --pale-amber: #fdf0dc;
+    --plum: #5a1a5a;
+    --lilac: #a870a8;
+    --ink: #1a1a14;
+    --ink2: #3a3a2a;
+    --ink3: #6a6a5a;
+    --rule: #c8c0a8;
+    --shadow: rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink2);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* ── Masthead ── */
+  .masthead {
+    background: var(--forest);
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content:'';position:absolute;inset:0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(45,106,45,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(26,74,106,0.3) 0%, transparent 50%);
+  }
+  .masthead::after {
+    content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+    background: linear-gradient(90deg, var(--leaf), var(--water), var(--amber), var(--plum), var(--leaf));
+  }
+  .unit-badge {
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.2em;
+    color: var(--mint);
+    border:1px solid rgba(168,213,168,0.3);
+    padding: 4px 14px;border-radius:20px;
+    margin-bottom:1.2rem;
+    position:relative;
+  }
+  .masthead h1 {
+    font-family:'Lora',serif;
+    font-size: clamp(24px,5vw,40px);
+    font-weight:700;color:#fff;
+    line-height:1.25;margin-bottom:0.8rem;position:relative;
+  }
+  .masthead p { color:rgba(255,255,255,0.55);font-size:14px;position:relative; }
+
+  /* ── Nav ── */
+  nav.toc {
+    background: var(--ink);
+    display:flex;flex-wrap:wrap;
+    position:sticky;top:0;z-index:100;
+    border-bottom:2px solid var(--leaf);
+    padding: 0 0.5rem;
+  }
+  nav.toc a {
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:0.04em;
+    color:#a0a090;text-decoration:none;
+    padding:0.65rem 0.7rem;
+    white-space:nowrap;
+    transition:color 0.2s,background 0.2s;
+  }
+  nav.toc a:hover{color:#fff;background:rgba(255,255,255,0.07);}
+
+  /* ── Page ── */
+  .page{max-width:920px;margin:0 auto;padding:0 1.5rem 5rem;}
+
+  /* ── Sections ── */
+  .section{margin-top:3.5rem;padding-top:1.2rem;border-top:1.5px solid var(--rule);}
+  .sec-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:0.18em;text-transform:uppercase;
+    margin-bottom:0.35rem;
+  }
+  .section h2{
+    font-family:'Lora',serif;
+    font-size:clamp(20px,4vw,28px);font-weight:700;
+    color:var(--ink);margin-bottom:1rem;
+  }
+  .section h3{
+    font-family:'Lora',serif;font-size:19px;
+    color:var(--ink);margin:2rem 0 0.6rem;
+    padding-left:0.9rem;
+    border-left:3px solid;
+  }
+  .section h4{
+    font-size:13px;font-weight:600;letter-spacing:0.1em;
+    text-transform:uppercase;margin:1.4rem 0 0.4rem;
+  }
+
+  /* colour themes per section */
+  .theme-green .sec-tag{color:var(--leaf);}
+  .theme-green .section h3{border-color:var(--sage);}
+  .theme-green h4{color:var(--earth);}
+  .theme-green .callout{border-color:var(--sage);background:var(--pale);}
+
+  .theme-blue .sec-tag{color:var(--water);}
+  .theme-blue .section h3{border-color:var(--water);}
+  .theme-blue h4{color:var(--sky);}
+  .theme-blue .callout{border-color:var(--water);background:var(--pale-sky);}
+
+  .theme-amber .sec-tag{color:var(--amber);}
+  .theme-amber .section h3{border-color:var(--amber);}
+  .theme-amber h4{color:var(--earth);}
+  .theme-amber .callout{border-color:var(--amber);background:var(--pale-amber);}
+
+  .theme-plum .sec-tag{color:var(--plum);}
+  .theme-plum .section h3{border-color:var(--lilac);}
+  .theme-plum h4{color:var(--plum);}
+  .theme-plum .callout{border-color:var(--lilac);background:#f5eef5;}
+
+  .theme-rust .sec-tag{color:var(--rust);}
+  .theme-rust .section h3{border-color:var(--rust);}
+  .theme-rust h4{color:var(--rust);}
+  .theme-rust .callout{border-color:var(--rust);background:#faeee8;}
+
+  /* ── Body text ── */
+  p{margin-bottom:0.85rem;color:var(--ink2);}
+  .lead{font-family:'Lora',serif;font-style:italic;font-size:16px;color:var(--ink);margin-bottom:1rem;}
+
+  /* ── Callout ── */
+  .callout{
+    border-left:3px solid;
+    padding:0.85rem 1.2rem;
+    margin:1.2rem 0;
+    border-radius:0 6px 6px 0;
+  }
+  .callout strong{color:var(--ink);}
+
+  /* ── Lists ── */
+  ul.pts,ol.pts{padding-left:1.3rem;margin-bottom:0.9rem;}
+  ul.pts li,ol.pts li{margin-bottom:0.35rem;color:var(--ink2);}
+  ul.pts li::marker{color:var(--sage);}
+  ol.pts li::marker{color:var(--amber);font-weight:600;}
+
+  /* ── Tables ── */
+  .tbl{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:14px;}
+  .tbl th{
+    background:var(--ink2);color:var(--cream);
+    padding:0.55rem 0.85rem;text-align:left;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;
+  }
+  .tbl td{padding:0.5rem 0.85rem;border-bottom:0.5px solid var(--rule);color:var(--ink2);}
+  .tbl tr:nth-child(even) td{background:var(--parch);}
+
+  /* ── Diagram card ── */
+  .dcard{
+    margin:1.8rem 0;
+    background:var(--parch);
+    border:0.5px solid var(--rule);
+    border-radius:10px;
+    padding:1.5rem 1rem 1.2rem;
+    overflow-x:auto;
+  }
+  .dtitle{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+    color:var(--ink3);text-align:center;margin-bottom:1.2rem;
+  }
+
+  /* ── Definition boxes ── */
+  .defbox{
+    background:var(--ink);color:var(--cream);
+    border-radius:8px;padding:1rem 1.3rem;margin:1rem 0;
+  }
+  .defbox .term{font-family:'Lora',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:0.35rem;}
+  .defbox p{color:rgba(250,246,240,0.82);margin:0;}
+
+  code{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    background:var(--parch2);color:var(--rust);padding:1px 5px;border-radius:3px;
+  }
+  .formula{
+    background:var(--parch);border:0.5px solid var(--rule);
+    border-radius:6px;padding:0.8rem 1.2rem;
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    text-align:center;margin:1rem 0;color:var(--sky);
+  }
+  .divorn{text-align:center;color:var(--rule);margin:2.5rem 0;font-size:18px;letter-spacing:0.5em;}
+
+  /* grid for definition pairs */
+  .def-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.2rem 0;}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="unit-badge">Environmental Science — Complete Notes</div>
+  <h1>Ecosystems · Water · Biodiversity<br>Pollution · Climate · Waste</h1>
+  <p>12 topics covered in full — definitions, diagrams, types, effects, and control measures</p>
+</div>
+
+<nav class="toc">
+  <a href="#t1">1. Ecosystem</a>
+  <a href="#t2">2. Energy Flow</a>
+  <a href="#t3">3. Aquifer</a>
+  <a href="#t4">4. Sewage Treatment</a>
+  <a href="#t5">5. EIA</a>
+  <a href="#t6">6. Solid Waste</a>
+  <a href="#t7">7. Biodiversity Values</a>
+  <a href="#t8">8. Biodiversity Levels</a>
+  <a href="#t9">9. India's Hotspots</a>
+  <a href="#t10">10. Poaching</a>
+  <a href="#t11">11. Carbon Terms</a>
+  <a href="#t12">12. Noise Pollution</a>
+</nav>
+
+<div class="page">
+
+<!-- ═══════════════════════════════════
+     TOPIC 1: ECOSYSTEM
+═══════════════════════════════════ -->
+<div id="t1" class="section theme-green">
+  <div class="sec-tag">Topic 1 — Ecology</div>
+  <h2 class="section">Structure and Function of an Ecosystem</h2>
+
+  <div class="defbox">
+    <div class="term">Ecosystem</div>
+    <p>A functional unit of nature where living organisms (biotic) interact with each other and with their non-living environment (abiotic) through the flow of energy and cycling of materials. Coined by A.G. Tansley (1935).</p>
+  </div>
+
+  <h3>A. Structure of an Ecosystem</h3>
+
+  <h4>Abiotic Components (non-living)</h4>
+  <ul class="pts">
+    <li><strong>Climatic factors:</strong> Temperature, light, rainfall, humidity, wind.</li>
+    <li><strong>Edaphic factors:</strong> Soil type, pH, mineral content, texture.</li>
+    <li><strong>Inorganic substances:</strong> CO₂, O₂, N₂, water, minerals (Ca, P, K).</li>
+    <li><strong>Organic compounds:</strong> Proteins, carbohydrates, humus — link biotic and abiotic.</li>
+  </ul>
+
+  <h4>Biotic Components (living)</h4>
+  <table class="tbl">
+    <tr><th>Category</th><th>Also called</th><th>Examples</th><th>Role</th></tr>
+    <tr><td><strong>Producers</strong></td><td>Autotrophs</td><td>Green plants, algae, cyanobacteria</td><td>Fix solar energy via photosynthesis; base of all food chains</td></tr>
+    <tr><td><strong>Primary consumers</strong></td><td>Herbivores</td><td>Grasshoppers, rabbits, deer, cattle</td><td>Eat producers directly</td></tr>
+    <tr><td><strong>Secondary consumers</strong></td><td>Primary carnivores</td><td>Frogs, small fish, foxes</td><td>Eat herbivores</td></tr>
+    <tr><td><strong>Tertiary consumers</strong></td><td>Secondary carnivores</td><td>Snakes, large fish, eagles</td><td>Eat primary carnivores</td></tr>
+    <tr><td><strong>Decomposers</strong></td><td>Saprotrophs/Reducers</td><td>Bacteria, fungi, earthworms</td><td>Break down dead organic matter; recycle nutrients</td></tr>
+  </table>
+
+  <div class="dcard">
+    <div class="dtitle">Ecosystem structure — biotic and abiotic components</div>
+    <svg width="100%" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#6a6a5a" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- Sun -->
+      <circle cx="350" cy="35" r="26" fill="#d4a830" opacity="0.9"/>
+      <text x="350" y="40" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">SOLAR ENERGY</text>
+      <!-- Rays -->
+      <line x1="350" y1="62" x2="350" y2="82" stroke="#d4a830" stroke-width="1.5" marker-end="url(#a)"/>
+
+      <!-- Producers -->
+      <rect x="250" y="82" width="200" height="44" rx="6" fill="#2d6a2d"/>
+      <text x="350" y="100" text-anchor="middle" fill="#e8f5e8" font-size="13" font-weight="600">PRODUCERS (Plants/Algae)</text>
+      <text x="350" y="118" text-anchor="middle" fill="#a8d5a8" font-size="11">Autotrophs — photosynthesis</text>
+
+      <line x1="350" y1="126" x2="350" y2="148" stroke="#6a6a5a" stroke-width="1.5" marker-end="url(#a)"/>
+
+      <!-- Primary consumers -->
+      <rect x="220" y="148" width="260" height="40" rx="6" fill="#5a3e1a"/>
+      <text x="350" y="166" text-anchor="middle" fill="#faf6f0" font-size="13" font-weight="600">PRIMARY CONSUMERS (Herbivores)</text>
+      <text x="350" y="182" text-anchor="middle" fill="#d4b896" font-size="11">Grasshoppers, rabbits, deer</text>
+
+      <line x1="350" y1="188" x2="350" y2="208" stroke="#6a6a5a" stroke-width="1.5" marker-end="url(#a)"/>
+
+      <!-- Secondary consumers -->
+      <rect x="210" y="208" width="280" height="40" rx="6" fill="#1a4a6a"/>
+      <text x="350" y="226" text-anchor="middle" fill="#e8f2f8" font-size="13" font-weight="600">SECONDARY CONSUMERS (Carnivores)</text>
+      <text x="350" y="242" text-anchor="middle" fill="#a8d0e8" font-size="11">Frogs, foxes, small fish</text>
+
+      <line x1="350" y1="248" x2="350" y2="268" stroke="#6a6a5a" stroke-width="1.5" marker-end="url(#a)"/>
+
+      <!-- Tertiary consumers -->
+      <rect x="225" y="268" width="250" height="36" rx="6" fill="#5a1a5a"/>
+      <text x="350" y="286" text-anchor="middle" fill="#f5eef5" font-size="13" font-weight="600">TERTIARY CONSUMERS (Top carnivores)</text>
+      <text x="350" y="300" text-anchor="middle" fill="#a870a8" font-size="10">Eagles, sharks, lions</text>
+
+      <!-- Decomposers box -->
+      <rect x="20" y="180" width="150" height="50" rx="6" fill="#8a6a3a"/>
+      <text x="95" y="200" text-anchor="middle" fill="#faf6f0" font-size="12" font-weight="600">DECOMPOSERS</text>
+      <text x="95" y="217" text-anchor="middle" fill="#d4b896" font-size="10">Bacteria, Fungi</text>
+      <text x="95" y="229" text-anchor="middle" fill="#d4b896" font-size="10">Recycle nutrients</text>
+
+      <!-- Arrows to decomposers -->
+      <line x1="220" y1="250" x2="170" y2="225" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#a)" stroke-dasharray="4,2"/>
+      <line x1="220" y1="165" x2="170" y2="200" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#a)" stroke-dasharray="4,2"/>
+
+      <!-- Abiotic box right -->
+      <rect x="530" y="140" width="150" height="110" rx="6" fill="#e8f5e8" stroke="#4a8a4a" stroke-width="0.5"/>
+      <text x="605" y="160" text-anchor="middle" fill="#1a3a1a" font-size="12" font-weight="600">ABIOTIC</text>
+      <text x="605" y="177" text-anchor="middle" fill="#4a8a4a" font-size="10">• Temperature</text>
+      <text x="605" y="192" text-anchor="middle" fill="#4a8a4a" font-size="10">• Water / Rainfall</text>
+      <text x="605" y="207" text-anchor="middle" fill="#4a8a4a" font-size="10">• Soil minerals</text>
+      <text x="605" y="222" text-anchor="middle" fill="#4a8a4a" font-size="10">• Light intensity</text>
+      <text x="605" y="237" text-anchor="middle" fill="#4a8a4a" font-size="10">• CO₂, O₂, N₂</text>
+
+      <line x1="480" y1="190" x2="530" y2="190" stroke="#4a8a4a" stroke-width="1" marker-end="url(#a)" marker-start="url(#a)" stroke-dasharray="4,2"/>
+    </svg>
+  </div>
+
+  <h3>B. Functions — Food Chain</h3>
+  <p>A <strong>food chain</strong> is a linear sequence showing how energy and matter flow from one organism to the next through feeding relationships. Each step is a <strong>trophic level</strong>.</p>
+
+  <h4>Types of Food Chains</h4>
+  <table class="tbl">
+    <tr><th>Type</th><th>Starts with</th><th>Example</th></tr>
+    <tr><td><strong>Grazing food chain (GFC)</strong></td><td>Living plants/producers</td><td>Grass → Grasshopper → Frog → Snake → Eagle</td></tr>
+    <tr><td><strong>Detritus food chain (DFC)</strong></td><td>Dead organic matter</td><td>Dead leaves → Earthworm → Thrush → Hawk</td></tr>
+    <tr><td><strong>Parasitic food chain</strong></td><td>Host organism</td><td>Tree → Bark beetle → Parasitic wasp</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>10% Law (Lindeman, 1942):</strong> Only 10% of energy at one trophic level is available to the next. The remaining 90% is lost as heat (respiration), excretion, and non-assimilated material. This limits food chains to 4–5 trophic levels.
+  </div>
+
+  <h3>C. Functions — Food Web</h3>
+  <p>A <strong>food web</strong> is an interconnected network of food chains within an ecosystem. It is more realistic because most organisms eat more than one type of food and are eaten by more than one predator.</p>
+
+  <div class="dcard">
+    <div class="dtitle">Grassland food web</div>
+    <svg width="100%" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="fw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#8a6a3a" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+
+      <!-- T1 Producers -->
+      <rect x="280" y="265" width="140" height="36" rx="6" fill="#2d6a2d"/>
+      <text x="350" y="288" text-anchor="middle" fill="#e8f5e8" font-size="12" font-weight="600">Grass / Plants</text>
+
+      <!-- T2 Herbivores -->
+      <rect x="60" y="185" width="110" height="36" rx="5" fill="#5a3e1a"/>
+      <text x="115" y="208" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">Grasshoppers</text>
+
+      <rect x="200" y="185" width="110" height="36" rx="5" fill="#5a3e1a"/>
+      <text x="255" y="208" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">Rabbits</text>
+
+      <rect x="390" y="185" width="110" height="36" rx="5" fill="#5a3e1a"/>
+      <text x="445" y="208" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">Deer / Mice</text>
+
+      <rect x="530" y="185" width="110" height="36" rx="5" fill="#5a3e1a"/>
+      <text x="585" y="208" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">Insects</text>
+
+      <!-- T3 Carnivores -->
+      <rect x="80" y="105" width="110" height="36" rx="5" fill="#1a4a6a"/>
+      <text x="135" y="128" text-anchor="middle" fill="#e8f2f8" font-size="11" font-weight="600">Frogs</text>
+
+      <rect x="280" y="105" width="140" height="36" rx="5" fill="#1a4a6a"/>
+      <text x="350" y="128" text-anchor="middle" fill="#e8f2f8" font-size="11" font-weight="600">Fox / Jackal</text>
+
+      <rect x="490" y="105" width="110" height="36" rx="5" fill="#1a4a6a"/>
+      <text x="545" y="128" text-anchor="middle" fill="#e8f2f8" font-size="11" font-weight="600">Birds</text>
+
+      <!-- T4 Top -->
+      <rect x="270" y="30" width="160" height="40" rx="6" fill="#5a1a5a"/>
+      <text x="350" y="49" text-anchor="middle" fill="#f5eef5" font-size="12" font-weight="600">Eagle / Hawk</text>
+      <text x="350" y="64" text-anchor="middle" fill="#a870a8" font-size="10">Top carnivore</text>
+
+      <!-- Arrows T1→T2 -->
+      <line x1="280" y1="283" x2="170" y2="221" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="310" y1="265" x2="270" y2="221" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="390" y1="278" x2="445" y2="221" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="420" y1="265" x2="555" y2="221" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+
+      <!-- Arrows T2→T3 -->
+      <line x1="115" y1="185" x2="135" y2="141" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="255" y1="185" x2="200" y2="141" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="255" y1="185" x2="310" y2="141" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="445" y1="185" x2="380" y2="141" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="565" y1="185" x2="545" y2="141" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+
+      <!-- Arrows T3→T4 -->
+      <line x1="135" y1="105" x2="300" y2="70" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="350" y1="105" x2="350" y2="70" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+      <line x1="545" y1="105" x2="410" y2="70" stroke="#8a6a3a" stroke-width="1.2" marker-end="url(#fw)"/>
+
+      <!-- Trophic labels -->
+      <text x="10" y="295" fill="#6a6a5a" font-size="10">T1</text>
+      <text x="10" y="210" fill="#6a6a5a" font-size="10">T2</text>
+      <text x="10" y="130" fill="#6a6a5a" font-size="10">T3</text>
+      <text x="10" y="55" fill="#6a6a5a" font-size="10">T4</text>
+    </svg>
+  </div>
+
+  <h3>D. Functions — Ecological Pyramids</h3>
+  <p>Graphical representation of trophic structure and function. Three types:</p>
+
+  <div class="dcard">
+    <div class="dtitle">Three ecological pyramids</div>
+    <svg width="100%" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- PYRAMID OF NUMBERS -->
+      <text x="117" y="22" text-anchor="middle" fill="#3a3a2a" font-size="12" font-weight="600">Pyramid of Numbers</text>
+      <!-- T4 top -->
+      <polygon points="117,40 87,64 147,64" fill="#5a1a5a"/>
+      <text x="117" y="57" text-anchor="middle" fill="#f5eef5" font-size="9">1 eagle</text>
+      <!-- T3 -->
+      <rect x="72" y="68" width="90" height="22" rx="2" fill="#1a4a6a"/>
+      <text x="117" y="84" text-anchor="middle" fill="#e8f2f8" font-size="9">5 snakes</text>
+      <!-- T2 -->
+      <rect x="52" y="94" width="130" height="22" rx="2" fill="#5a3e1a"/>
+      <text x="117" y="110" text-anchor="middle" fill="#faf6f0" font-size="9">500 frogs</text>
+      <!-- T1 -->
+      <rect x="20" y="120" width="194" height="24" rx="2" fill="#2d6a2d"/>
+      <text x="117" y="136" text-anchor="middle" fill="#e8f5e8" font-size="9">Millions of insects</text>
+      <!-- Label -->
+      <rect x="20" y="150" width="194" height="28" rx="3" fill="#e8f5e8" stroke="#4a8a4a" stroke-width="0.5"/>
+      <text x="117" y="162" text-anchor="middle" fill="#2d6a2d" font-size="9" font-weight="600">UPRIGHT</text>
+      <text x="117" y="175" text-anchor="middle" fill="#2d6a2d" font-size="9">Normal in most ecosystems</text>
+
+      <!-- Inverted example -->
+      <text x="117" y="210" text-anchor="middle" fill="#3a3a2a" font-size="10" font-weight="600">Inverted (tree ecosystem)</text>
+      <rect x="20" y="218" width="194" height="22" rx="2" fill="#2d6a2d"/>
+      <text x="117" y="233" text-anchor="middle" fill="#e8f5e8" font-size="9">1 tree (producer)</text>
+      <rect x="42" y="244" width="150" height="22" rx="2" fill="#5a3e1a"/>
+      <text x="117" y="259" text-anchor="middle" fill="#faf6f0" font-size="9">Thousands of insects</text>
+      <rect x="60" y="270" width="114" height="22" rx="2" fill="#1a4a6a"/>
+      <text x="117" y="285" text-anchor="middle" fill="#e8f2f8" font-size="9">Many birds</text>
+
+      <!-- PYRAMID OF BIOMASS -->
+      <text x="350" y="22" text-anchor="middle" fill="#3a3a2a" font-size="12" font-weight="600">Pyramid of Biomass</text>
+      <polygon points="350,40 312,64 388,64" fill="#5a1a5a"/>
+      <text x="350" y="57" text-anchor="middle" fill="#f5eef5" font-size="9">1.5 kg/m²</text>
+      <rect x="298" y="68" width="104" height="22" rx="2" fill="#1a4a6a"/>
+      <text x="350" y="84" text-anchor="middle" fill="#e8f2f8" font-size="9">11 kg/m²</text>
+      <rect x="278" y="94" width="144" height="22" rx="2" fill="#5a3e1a"/>
+      <text x="350" y="110" text-anchor="middle" fill="#faf6f0" font-size="9">132 kg/m²</text>
+      <rect x="250" y="120" width="200" height="24" rx="2" fill="#2d6a2d"/>
+      <text x="350" y="136" text-anchor="middle" fill="#e8f5e8" font-size="9">809 kg/m² (producers)</text>
+      <rect x="250" y="150" width="200" height="28" rx="3" fill="#e8f5e8" stroke="#4a8a4a" stroke-width="0.5"/>
+      <text x="350" y="162" text-anchor="middle" fill="#2d6a2d" font-size="9" font-weight="600">UPRIGHT (land ecosystems)</text>
+      <text x="350" y="175" text-anchor="middle" fill="#2d6a2d" font-size="9">Inverted in aquatic (phytoplankton)</text>
+      <text x="350" y="210" text-anchor="middle" fill="#3a3a2a" font-size="10" font-weight="600">Aquatic inverted biomass:</text>
+      <rect x="250" y="218" width="200" height="22" rx="2" fill="#2d6a2d"/>
+      <text x="350" y="233" text-anchor="middle" fill="#e8f5e8" font-size="9">4 g/m² phytoplankton</text>
+      <rect x="272" y="244" width="156" height="22" rx="2" fill="#5a3e1a"/>
+      <text x="350" y="259" text-anchor="middle" fill="#faf6f0" font-size="9">21 g/m² zooplankton</text>
+
+      <!-- PYRAMID OF ENERGY -->
+      <text x="583" y="22" text-anchor="middle" fill="#3a3a2a" font-size="12" font-weight="600">Pyramid of Energy</text>
+      <polygon points="583,40 547,64 619,64" fill="#5a1a5a"/>
+      <text x="583" y="57" text-anchor="middle" fill="#f5eef5" font-size="9">10 kcal</text>
+      <rect x="532" y="68" width="102" height="22" rx="2" fill="#1a4a6a"/>
+      <text x="583" y="84" text-anchor="middle" fill="#e8f2f8" font-size="9">100 kcal</text>
+      <rect x="512" y="94" width="142" height="22" rx="2" fill="#5a3e1a"/>
+      <text x="583" y="110" text-anchor="middle" fill="#faf6f0" font-size="9">1,000 kcal</text>
+      <rect x="488" y="120" width="190" height="24" rx="2" fill="#2d6a2d"/>
+      <text x="583" y="136" text-anchor="middle" fill="#e8f5e8" font-size="9">10,000 kcal (producers)</text>
+      <rect x="488" y="150" width="190" height="42" rx="3" fill="#fdf0dc" stroke="#c86a1a" stroke-width="0.5"/>
+      <text x="583" y="165" text-anchor="middle" fill="#8a3a1a" font-size="9" font-weight="600">ALWAYS UPRIGHT</text>
+      <text x="583" y="179" text-anchor="middle" fill="#8a3a1a" font-size="9">Energy never increases upward</text>
+      <text x="583" y="193" text-anchor="middle" fill="#8a3a1a" font-size="9">10% Law applies at each level</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 2: ENERGY FLOW
+═══════════════════════════════════ -->
+<div id="t2" class="section theme-amber">
+  <div class="sec-tag">Topic 2 — Energy Dynamics</div>
+  <h2 class="section">Energy Flow Models in an Ecosystem</h2>
+  <p class="lead">Energy flows unidirectionally through an ecosystem — from sun to producers to consumers. Unlike nutrients, it is not recycled. Two models describe this flow.</p>
+
+  <div class="callout">
+    <strong>Key principle:</strong> Energy enters as solar radiation, is partially fixed by autotrophs, and is progressively lost as heat at each trophic level. The total energy decreases from one level to the next (10% law).
+  </div>
+
+  <h3>A. Single Channel Energy Flow Model</h3>
+  <p>Proposed by <strong>H.T. Odum (1956)</strong>. Energy flows through a <em>single linear pathway</em>: Solar Energy → Producers → Herbivores → Carnivores. At each level, a fraction is used for respiration (lost as heat), and only 10% passes to the next level.</p>
+
+  <div class="dcard">
+    <div class="dtitle">Single channel energy flow model (Odum)</div>
+    <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#3a3a2a" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+
+      <!-- Sun -->
+      <circle cx="50" cy="120" r="36" fill="#d4a830" opacity="0.95"/>
+      <text x="50" y="116" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Solar</text>
+      <text x="50" y="130" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Energy</text>
+
+      <!-- Arrow Sun → P -->
+      <line x1="86" y1="120" x2="118" y2="120" stroke="#d4a830" stroke-width="2" marker-end="url(#ae)"/>
+      <text x="102" y="113" text-anchor="middle" fill="#c86a1a" font-size="9">Sunlight</text>
+
+      <!-- PRODUCERS -->
+      <rect x="118" y="96" width="110" height="48" rx="6" fill="#2d6a2d"/>
+      <text x="173" y="116" text-anchor="middle" fill="#e8f5e8" font-size="11" font-weight="600">PRODUCERS</text>
+      <text x="173" y="134" text-anchor="middle" fill="#a8d5a8" font-size="9">P = 10,000 kcal</text>
+
+      <!-- Resp arrow from Producers -->
+      <line x1="173" y1="96" x2="173" y2="62" stroke="#c86a1a" stroke-width="1.5" marker-end="url(#ae)"/>
+      <text x="185" y="50" fill="#c86a1a" font-size="9">Resp (9000)</text>
+      <text x="185" y="62" fill="#c86a1a" font-size="9">Heat lost</text>
+
+      <!-- Arrow P → H -->
+      <line x1="228" y1="120" x2="268" y2="120" stroke="#3a3a2a" stroke-width="2" marker-end="url(#ae)"/>
+      <text x="248" y="113" text-anchor="middle" fill="#6a6a5a" font-size="9">10%</text>
+
+      <!-- HERBIVORES -->
+      <rect x="268" y="96" width="110" height="48" rx="6" fill="#5a3e1a"/>
+      <text x="323" y="116" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">HERBIVORES</text>
+      <text x="323" y="134" text-anchor="middle" fill="#d4b896" font-size="9">H = 1,000 kcal</text>
+
+      <!-- Resp arrow from H -->
+      <line x1="323" y1="96" x2="323" y2="62" stroke="#c86a1a" stroke-width="1.5" marker-end="url(#ae)"/>
+      <text x="335" y="50" fill="#c86a1a" font-size="9">Resp (900)</text>
+
+      <!-- Arrow H → C1 -->
+      <line x1="378" y1="120" x2="418" y2="120" stroke="#3a3a2a" stroke-width="2" marker-end="url(#ae)"/>
+      <text x="398" y="113" text-anchor="middle" fill="#6a6a5a" font-size="9">10%</text>
+
+      <!-- CARNIVORES -->
+      <rect x="418" y="96" width="120" height="48" rx="6" fill="#1a4a6a"/>
+      <text x="478" y="112" text-anchor="middle" fill="#e8f2f8" font-size="11" font-weight="600">CARNIVORES</text>
+      <text x="478" y="128" text-anchor="middle" fill="#a8d0e8" font-size="10">C1 = 100 kcal</text>
+      <text x="478" y="140" text-anchor="middle" fill="#a8d0e8" font-size="9">C2 = 10 kcal</text>
+
+      <!-- Resp arrow from C -->
+      <line x1="478" y1="96" x2="478" y2="62" stroke="#c86a1a" stroke-width="1.5" marker-end="url(#ae)"/>
+      <text x="490" y="50" fill="#c86a1a" font-size="9">Resp (90+9)</text>
+
+      <!-- DECOMPOSERS below -->
+      <rect x="200" y="185" width="360" height="40" rx="6" fill="#8a6a3a"/>
+      <text x="380" y="204" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">DECOMPOSERS — receive dead organic matter from all levels</text>
+      <text x="380" y="219" text-anchor="middle" fill="#d4b896" font-size="9">Bacteria and fungi break down; release heat energy to environment</text>
+
+      <!-- Arrows down to decomposers -->
+      <line x1="173" y1="144" x2="250" y2="185" stroke="#8a6a3a" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ae)"/>
+      <line x1="323" y1="144" x2="350" y2="185" stroke="#8a6a3a" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ae)"/>
+      <line x1="478" y1="144" x2="450" y2="185" stroke="#8a6a3a" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ae)"/>
+
+      <!-- Heat to environment label -->
+      <text x="350" y="260" text-anchor="middle" fill="#c86a1a" font-size="11" font-weight="600">All respiration losses → Heat → Environment (irreversible)</text>
+
+      <!-- Heat arrows at bottom -->
+      <text x="88" y="156" fill="#c86a1a" font-size="9">←Not fixed</text>
+      <text x="88" y="170" fill="#c86a1a" font-size="9">(reflected)</text>
+    </svg>
+  </div>
+
+  <h4>Key features of single channel model:</h4>
+  <ul class="pts">
+    <li>Only one pathway of energy flow — from producers to herbivores to carnivores.</li>
+    <li>Grazing food chain only — does not consider the detritus food chain.</li>
+    <li>Energy at each step = 10% of previous trophic level.</li>
+    <li>Suitable for simple, linear ecosystems.</li>
+  </ul>
+
+  <h3>B. Double Channel Energy Flow Model</h3>
+  <p>Proposed by <strong>E.P. Odum</strong>. Recognizes two separate channels: (1) <strong>Grazing food chain (GFC)</strong> starting from producers, and (2) <strong>Detritus food chain (DFC)</strong> starting from dead organic matter. Both channels eventually return energy to the environment as heat.</p>
+
+  <div class="dcard">
+    <div class="dtitle">Double channel energy flow model (E.P. Odum)</div>
+    <svg width="100%" viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sun -->
+      <circle cx="50" cy="60" r="30" fill="#d4a830" opacity="0.9"/>
+      <text x="50" y="56" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Solar</text>
+      <text x="50" y="70" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Energy</text>
+      <line x1="80" y1="60" x2="118" y2="60" stroke="#d4a830" stroke-width="2" marker-end="url(#ae)"/>
+
+      <!-- Producers (center top) -->
+      <rect x="118" y="38" width="140" height="44" rx="6" fill="#2d6a2d"/>
+      <text x="188" y="57" text-anchor="middle" fill="#e8f5e8" font-size="12" font-weight="600">PRODUCERS</text>
+      <text x="188" y="73" text-anchor="middle" fill="#a8d5a8" font-size="10">Living green plants</text>
+
+      <!-- Channel 1 label -->
+      <rect x="20" y="105" width="175" height="20" rx="3" fill="#fdf0dc" stroke="#c86a1a" stroke-width="0.5"/>
+      <text x="107" y="119" text-anchor="middle" fill="#8a3a1a" font-size="10" font-weight="600">① GRAZING FOOD CHAIN</text>
+
+      <!-- Herbivores -->
+      <rect x="30" y="135" width="140" height="40" rx="6" fill="#5a3e1a"/>
+      <text x="100" y="152" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">HERBIVORES</text>
+      <text x="100" y="166" text-anchor="middle" fill="#d4b896" font-size="9">Primary consumers</text>
+
+      <!-- Carnivores -->
+      <rect x="30" y="192" width="140" height="40" rx="6" fill="#1a4a6a"/>
+      <text x="100" y="209" text-anchor="middle" fill="#e8f2f8" font-size="11" font-weight="600">CARNIVORES</text>
+      <text x="100" y="225" text-anchor="middle" fill="#a8d0e8" font-size="9">Secondary/tertiary</text>
+
+      <!-- Arrows GFC -->
+      <line x1="118" y1="60" x2="100" y2="135" stroke="#5a3e1a" stroke-width="1.5" marker-end="url(#ae)"/>
+      <line x1="100" y1="175" x2="100" y2="192" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae)"/>
+
+      <!-- Channel 2 label -->
+      <rect x="505" y="105" width="175" height="20" rx="3" fill="#e8f5e8" stroke="#4a8a4a" stroke-width="0.5"/>
+      <text x="592" y="119" text-anchor="middle" fill="#1a3a1a" font-size="10" font-weight="600">② DETRITUS FOOD CHAIN</text>
+
+      <!-- Dead organic matter -->
+      <rect x="530" y="135" width="140" height="40" rx="6" fill="#8a6a3a"/>
+      <text x="600" y="151" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">DEAD ORGANIC</text>
+      <text x="600" y="165" text-anchor="middle" fill="#d4b896" font-size="9">MATTER (Detritus)</text>
+
+      <!-- Detritivores -->
+      <rect x="530" y="192" width="140" height="40" rx="6" fill="#5a1a5a"/>
+      <text x="600" y="209" text-anchor="middle" fill="#f5eef5" font-size="11" font-weight="600">DETRITIVORES</text>
+      <text x="600" y="225" text-anchor="middle" fill="#a870a8" font-size="9">Earthworms, millipedes</text>
+
+      <!-- Decomposers -->
+      <rect x="530" y="250" width="140" height="40" rx="6" fill="#4a3a1a"/>
+      <text x="600" y="267" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">DECOMPOSERS</text>
+      <text x="600" y="281" text-anchor="middle" fill="#d4b896" font-size="9">Bacteria, fungi</text>
+
+      <!-- Arrows DFC -->
+      <line x1="258" y1="60" x2="530" y2="155" stroke="#8a6a3a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ae)"/>
+      <text x="395" y="115" text-anchor="middle" fill="#8a6a3a" font-size="9">Dead material</text>
+      <line x1="600" y1="175" x2="600" y2="192" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae)"/>
+      <line x1="600" y1="232" x2="600" y2="250" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae)"/>
+
+      <!-- Dead matter from GFC levels -->
+      <line x1="170" y1="155" x2="530" y2="155" stroke="#8a6a3a" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ae)"/>
+      <line x1="170" y1="212" x2="530" y2="212" stroke="#8a6a3a" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ae)"/>
+
+      <!-- Both channels → heat -->
+      <rect x="220" y="275" width="260" height="38" rx="6" fill="#c86a1a"/>
+      <text x="350" y="292" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">HEAT ENERGY</text>
+      <text x="350" y="308" text-anchor="middle" fill="#fdf0dc" font-size="10">Lost to environment from both channels</text>
+
+      <line x1="100" y1="232" x2="260" y2="280" stroke="#c86a1a" stroke-width="1.5" marker-end="url(#ae)"/>
+      <line x1="600" y1="290" x2="480" y2="280" stroke="#c86a1a" stroke-width="1.5" marker-end="url(#ae)"/>
+
+      <!-- Title annotations -->
+      <text x="188" y="22" text-anchor="middle" fill="#6a6a5a" font-size="10">INPUT</text>
+    </svg>
+  </div>
+
+  <h4>Comparison: Single vs Double Channel</h4>
+  <table class="tbl">
+    <tr><th>Feature</th><th>Single Channel</th><th>Double Channel</th></tr>
+    <tr><td>Pathways</td><td>One (GFC only)</td><td>Two (GFC + DFC)</td></tr>
+    <tr><td>Detritus route</td><td>Not considered</td><td>Explicit DFC pathway</td></tr>
+    <tr><td>Realism</td><td>Simplified</td><td>More realistic</td></tr>
+    <tr><td>Proposed by</td><td>H.T. Odum, 1956</td><td>E.P. Odum</td></tr>
+    <tr><td>Best for</td><td>Simple terrestrial</td><td>All ecosystem types</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 3: AQUIFER
+═══════════════════════════════════ -->
+<div id="t3" class="section theme-blue">
+  <div class="sec-tag">Topic 3 — Hydrology</div>
+  <h2 class="section">Aquifer and Its Types</h2>
+
+  <div class="defbox">
+    <div class="term">Aquifer</div>
+    <p>An underground layer of permeable rock, sediment, or soil that is saturated with water and can yield usable quantities of groundwater to wells and springs. From Latin <em>aqua</em> (water) + <em>ferre</em> (to bear).</p>
+  </div>
+
+  <p>Aquifers are classified based on their geological structure and hydraulic conditions:</p>
+
+  <div class="dcard">
+    <div class="dtitle">Cross-section of aquifer types</div>
+    <svg width="100%" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground surface -->
+      <rect x="20" y="20" width="660" height="18" rx="3" fill="#a8d5a8" opacity="0.6"/>
+      <text x="350" y="33" text-anchor="middle" fill="#1a3a1a" font-size="10" font-weight="600">Ground Surface</text>
+
+      <!-- Unsaturated zone -->
+      <rect x="20" y="38" width="660" height="40" rx="0" fill="#e8dfc8" opacity="0.7"/>
+      <text x="60" y="62" fill="#8a6a3a" font-size="10">Unsaturated (vadose) zone</text>
+
+      <!-- Water table line -->
+      <line x1="20" y1="78" x2="680" y2="78" stroke="#2d7aaa" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="680" y="76" text-anchor="end" fill="#2d7aaa" font-size="10">Water Table</text>
+
+      <!-- Unconfined aquifer -->
+      <rect x="20" y="78" width="300" height="60" rx="0" fill="#a8d0e8" opacity="0.5"/>
+      <text x="170" y="100" text-anchor="middle" fill="#1a4a6a" font-size="11" font-weight="600">UNCONFINED AQUIFER</text>
+      <text x="170" y="116" text-anchor="middle" fill="#2d7aaa" font-size="10">(Phreatic / Water-table aquifer)</text>
+      <text x="170" y="130" text-anchor="middle" fill="#2d7aaa" font-size="9">Water table = upper boundary</text>
+
+      <!-- Impermeable layer 1 (confining) -->
+      <rect x="20" y="138" width="660" height="18" rx="0" fill="#6a6a5a" opacity="0.8"/>
+      <text x="350" y="151" text-anchor="middle" fill="#faf6f0" font-size="10" font-weight="600">Impermeable confining layer (clay / rock)</text>
+
+      <!-- Confined aquifer -->
+      <rect x="20" y="156" width="660" height="70" rx="0" fill="#1a4a6a" opacity="0.35"/>
+      <text x="350" y="185" text-anchor="middle" fill="#1a4a6a" font-size="12" font-weight="600">CONFINED AQUIFER (Artesian)</text>
+      <text x="350" y="202" text-anchor="middle" fill="#2d7aaa" font-size="10">Water under pressure between two impermeable layers</text>
+      <text x="350" y="217" text-anchor="middle" fill="#2d7aaa" font-size="9">Piezometric surface above this layer — artesian wells possible</text>
+
+      <!-- Impermeable layer 2 -->
+      <rect x="20" y="226" width="660" height="18" rx="0" fill="#3a3a2a" opacity="0.7"/>
+      <text x="350" y="239" text-anchor="middle" fill="#faf6f0" font-size="10" font-weight="600">Lower impermeable layer (bedrock)</text>
+
+      <!-- Wells -->
+      <!-- Unconfined well -->
+      <line x1="150" y1="20" x2="150" y2="108" stroke="#1a4a6a" stroke-width="3"/>
+      <text x="150" y="14" text-anchor="middle" fill="#1a4a6a" font-size="9">Water table well</text>
+      <text x="152" y="12" fill="#1a4a6a" font-size="9">(pumped)</text>
+
+      <!-- Artesian well (flowing) -->
+      <line x1="480" y1="20" x2="480" y2="195" stroke="#c86a1a" stroke-width="3"/>
+      <line x1="470" y1="20" x2="510" y2="20" stroke="#c86a1a" stroke-width="2"/>
+      <path d="M480 20 Q490 0 480 -5 Q470 0 480 20" fill="#2d7aaa"/>
+      <text x="480" y="14" text-anchor="middle" fill="#c86a1a" font-size="9">Artesian well</text>
+      <text x="480" y="6" text-anchor="middle" fill="#2d7aaa" font-size="9">↑ flows under own pressure</text>
+
+      <!-- Spring -->
+      <path d="M320 78 Q330 50 340 38 Q350 30 360 25" fill="none" stroke="#2d7aaa" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="380" y="30" fill="#2d7aaa" font-size="9">Spring (water emerges at surface)</text>
+
+      <!-- Perched aquifer -->
+      <rect x="540" y="55" width="120" height="24" rx="4" fill="#a8d0e8" opacity="0.7" stroke="#2d7aaa" stroke-width="0.5"/>
+      <text x="600" y="71" text-anchor="middle" fill="#1a4a6a" font-size="9" font-weight="600">PERCHED AQUIFER</text>
+      <rect x="540" y="78" width="120" height="8" rx="2" fill="#6a6a5a" opacity="0.6"/>
+      <text x="600" y="97" text-anchor="middle" fill="#6a6a5a" font-size="8">small impermeable lens</text>
+
+      <!-- Leaky aquifer label -->
+      <rect x="20" y="265" width="200" height="40" rx="5" fill="#e8f2f8" stroke="#2d7aaa" stroke-width="0.5"/>
+      <text x="120" y="282" text-anchor="middle" fill="#1a4a6a" font-size="11" font-weight="600">LEAKY AQUIFER</text>
+      <text x="120" y="298" text-anchor="middle" fill="#2d7aaa" font-size="9">Semi-confined; water seeps through</text>
+      <text x="120" y="308" text-anchor="middle" fill="#2d7aaa" font-size="9">semi-permeable confining layer</text>
+    </svg>
+  </div>
+
+  <h3>Types of Aquifers — Detailed</h3>
+  <table class="tbl">
+    <tr><th>Type</th><th>Description</th><th>Water table</th><th>Key feature</th></tr>
+    <tr><td><strong>Unconfined aquifer</strong></td><td>Upper boundary is the water table; overlying material is permeable</td><td>Fluctuates with recharge</td><td>Easily recharged from surface; vulnerable to pollution</td></tr>
+    <tr><td><strong>Confined aquifer</strong></td><td>Bounded above and below by impermeable layers (aquitards)</td><td>Piezometric surface (often above ground)</td><td>Water under pressure; artesian wells possible</td></tr>
+    <tr><td><strong>Artesian aquifer</strong></td><td>Confined aquifer where pressure causes water to rise above the aquifer top — may flow to surface</td><td>Piezometric head &gt; land surface</td><td>Free-flowing well without pumping</td></tr>
+    <tr><td><strong>Perched aquifer</strong></td><td>Small, isolated body of water above the main water table due to a local impermeable lens</td><td>Higher than regional water table</td><td>Often seasonal; small capacity</td></tr>
+    <tr><td><strong>Leaky (Semi-confined) aquifer</strong></td><td>Confined aquifer with a semi-permeable confining layer that allows slow leakage</td><td>Intermediate</td><td>Recharged by leakage from adjacent layers</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Aquitard vs Aquiclude:</strong> An <em>aquitard</em> restricts but does not completely prevent groundwater flow. An <em>aquiclude</em> is completely impermeable (e.g., dense granite). An <em>aquifuge</em> neither contains nor transmits water (e.g., solid basalt).
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 4: SEWAGE TREATMENT
+═══════════════════════════════════ -->
+<div id="t4" class="section theme-blue">
+  <div class="sec-tag">Topic 4 — Water Treatment</div>
+  <h2 class="section">Sewage Water Treatment Methods</h2>
+  <p class="lead">Sewage is liquid waste from domestic, commercial, and industrial sources. Treatment involves physical, chemical, and biological processes to remove pollutants before discharge.</p>
+
+  <div class="dcard">
+    <div class="dtitle">Sewage treatment — stages and processes</div>
+    <svg width="100%" viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#3a3a2a" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+
+      <!-- Stage boxes left to right -->
+      <!-- Preliminary -->
+      <rect x="10" y="50" width="118" height="80" rx="6" fill="#8a6a3a"/>
+      <text x="69" y="74" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">PRELIMINARY</text>
+      <text x="69" y="90" text-anchor="middle" fill="#d4b896" font-size="9">Screening</text>
+      <text x="69" y="103" text-anchor="middle" fill="#d4b896" font-size="9">Grit removal</text>
+      <text x="69" y="116" text-anchor="middle" fill="#d4b896" font-size="9">Comminution</text>
+
+      <line x1="128" y1="90" x2="148" y2="90" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#as)"/>
+
+      <!-- Primary -->
+      <rect x="148" y="50" width="118" height="80" rx="6" fill="#5a3e1a"/>
+      <text x="207" y="74" text-anchor="middle" fill="#faf6f0" font-size="11" font-weight="600">PRIMARY</text>
+      <text x="207" y="90" text-anchor="middle" fill="#d4b896" font-size="9">Sedimentation</text>
+      <text x="207" y="103" text-anchor="middle" fill="#d4b896" font-size="9">Flotation</text>
+      <text x="207" y="116" text-anchor="middle" fill="#d4b896" font-size="9">Remove 50-60% SS</text>
+
+      <line x1="266" y1="90" x2="286" y2="90" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#as)"/>
+
+      <!-- Secondary -->
+      <rect x="286" y="50" width="128" height="80" rx="6" fill="#1a4a6a"/>
+      <text x="350" y="74" text-anchor="middle" fill="#eef4fb" font-size="11" font-weight="600">SECONDARY</text>
+      <text x="350" y="90" text-anchor="middle" fill="#a8d0e8" font-size="9">Activated sludge</text>
+      <text x="350" y="103" text-anchor="middle" fill="#a8d0e8" font-size="9">Trickling filter</text>
+      <text x="350" y="116" text-anchor="middle" fill="#a8d0e8" font-size="9">Oxidation pond</text>
+
+      <line x1="414" y1="90" x2="434" y2="90" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#as)"/>
+
+      <!-- Tertiary -->
+      <rect x="434" y="50" width="118" height="80" rx="6" fill="#5a1a5a"/>
+      <text x="493" y="74" text-anchor="middle" fill="#f5eef5" font-size="11" font-weight="600">TERTIARY</text>
+      <text x="493" y="90" text-anchor="middle" fill="#a870a8" font-size="9">Filtration</text>
+      <text x="493" y="103" text-anchor="middle" fill="#a870a8" font-size="9">Chlorination / UV</text>
+      <text x="493" y="116" text-anchor="middle" fill="#a870a8" font-size="9">Nutrient removal</text>
+
+      <line x1="552" y1="90" x2="572" y2="90" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#as)"/>
+
+      <!-- Discharge -->
+      <rect x="572" y="65" width="108" height="50" rx="6" fill="#2d6a2d"/>
+      <text x="626" y="86" text-anchor="middle" fill="#e8f5e8" font-size="11" font-weight="600">DISCHARGE</text>
+      <text x="626" y="102" text-anchor="middle" fill="#a8d5a8" font-size="9">River / Reuse</text>
+
+      <!-- Sludge treatment below primary and secondary -->
+      <line x1="207" y1="130" x2="207" y2="175" stroke="#8a6a3a" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#as)"/>
+      <line x1="350" y1="130" x2="350" y2="175" stroke="#8a6a3a" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#as)"/>
+
+      <rect x="148" y="175" width="260" height="60" rx="6" fill="#4a3a1a"/>
+      <text x="278" y="198" text-anchor="middle" fill="#faf6f0" font-size="12" font-weight="600">SLUDGE TREATMENT</text>
+      <text x="278" y="215" text-anchor="middle" fill="#d4b896" font-size="10">Thickening → Digestion (anaerobic) → Dewatering → Disposal</text>
+      <text x="278" y="228" text-anchor="middle" fill="#d4b896" font-size="9">Biogas produced during anaerobic digestion (methane)</text>
+
+      <!-- Detail boxes for each stage -->
+      <text x="350" y="270" text-anchor="middle" fill="#3a3a2a" font-size="11" font-weight="600">Processes at each stage:</text>
+
+      <rect x="10" y="283" width="150" height="65" rx="5" fill="#faf6f0" stroke="#c8c0a8" stroke-width="0.5"/>
+      <text x="85" y="300" text-anchor="middle" fill="#5a3e1a" font-size="10" font-weight="600">Preliminary</text>
+      <text x="85" y="315" text-anchor="middle" fill="#6a6a5a" font-size="9">Bar screens, comminutors</text>
+      <text x="85" y="328" text-anchor="middle" fill="#6a6a5a" font-size="9">Remove rags, grit</text>
+      <text x="85" y="341" text-anchor="middle" fill="#6a6a5a" font-size="9">Equalisation tank</text>
+
+      <rect x="175" y="283" width="150" height="65" rx="5" fill="#faf6f0" stroke="#c8c0a8" stroke-width="0.5"/>
+      <text x="250" y="300" text-anchor="middle" fill="#5a3e1a" font-size="10" font-weight="600">Primary</text>
+      <text x="250" y="315" text-anchor="middle" fill="#6a6a5a" font-size="9">Primary settling tank</text>
+      <text x="250" y="328" text-anchor="middle" fill="#6a6a5a" font-size="9">Remove 50–70% BOD</text>
+      <text x="250" y="341" text-anchor="middle" fill="#6a6a5a" font-size="9">Skimming (oils/greases)</text>
+
+      <rect x="340" y="283" width="165" height="65" rx="5" fill="#faf6f0" stroke="#c8c0a8" stroke-width="0.5"/>
+      <text x="422" y="300" text-anchor="middle" fill="#1a4a6a" font-size="10" font-weight="600">Secondary (biological)</text>
+      <text x="422" y="315" text-anchor="middle" fill="#6a6a5a" font-size="9">Activated sludge process</text>
+      <text x="422" y="328" text-anchor="middle" fill="#6a6a5a" font-size="9">Trickling filters</text>
+      <text x="422" y="341" text-anchor="middle" fill="#6a6a5a" font-size="9">Removes 85–95% BOD</text>
+
+      <rect x="520" y="283" width="160" height="65" rx="5" fill="#faf6f0" stroke="#c8c0a8" stroke-width="0.5"/>
+      <text x="600" y="300" text-anchor="middle" fill="#5a1a5a" font-size="10" font-weight="600">Tertiary (advanced)</text>
+      <text x="600" y="315" text-anchor="middle" fill="#6a6a5a" font-size="9">Sand filtration, adsorption</text>
+      <text x="600" y="328" text-anchor="middle" fill="#6a6a5a" font-size="9">Chlorination / ozonation</text>
+      <text x="600" y="341" text-anchor="middle" fill="#6a6a5a" font-size="9">N and P removal</text>
+    </svg>
+  </div>
+
+  <h3>Secondary Treatment — Key Processes</h3>
+  <h4>Activated Sludge Process (ASP)</h4>
+  <p>Sewage is aerated in a tank containing a mixture of microorganisms (activated sludge). Bacteria oxidize organic matter aerobically. The mixture flows to a secondary clarifier where sludge settles; part is returned to the aeration tank.</p>
+  <div class="formula">Organic matter + O₂ (via aeration) → CO₂ + H₂O + New cell biomass (bacteria)</div>
+
+  <h4>Trickling Filter</h4>
+  <p>Sewage is sprayed over a bed of rocks/plastic media covered with a biofilm of bacteria. As liquid trickles down, microorganisms decompose organic matter. Simple; lower energy than ASP.</p>
+
+  <h4>Oxidation Pond (Stabilization Pond)</h4>
+  <p>Shallow lagoons where algae-bacteria mutualism treats sewage. Algae produce O₂ by photosynthesis; bacteria use it to decompose waste. Cheap; needs large land area; suitable for tropical climates.</p>
+
+  <table class="tbl">
+    <tr><th>Stage</th><th>Type of Treatment</th><th>Removes</th><th>Efficiency</th></tr>
+    <tr><td>Preliminary</td><td>Physical</td><td>Large solids, grit, oils</td><td>Basic screening</td></tr>
+    <tr><td>Primary</td><td>Physical (settling)</td><td>Suspended solids (50–70%), BOD (30%)</td><td>Moderate</td></tr>
+    <tr><td>Secondary</td><td>Biological</td><td>Dissolved organics, BOD (85–95%)</td><td>High</td></tr>
+    <tr><td>Tertiary</td><td>Chemical + Physical</td><td>Nutrients (N, P), pathogens, trace chemicals</td><td>Very high (&gt;99%)</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 5: EIA
+═══════════════════════════════════ -->
+<div id="t5" class="section theme-amber">
+  <div class="sec-tag">Topic 5 — Environmental Assessment</div>
+  <h2 class="section">Environmental Impact Assessment (EIA) Methodology</h2>
+
+  <div class="defbox">
+    <div class="term">EIA</div>
+    <p>A systematic process to evaluate the potential environmental consequences of a proposed project or development before a decision is made. Mandated in India under EIA Notification, 2006 (amended 2020) under the Environment Protection Act, 1986.</p>
+  </div>
+
+  <div class="dcard">
+    <div class="dtitle">EIA methodology — complete flowchart</div>
+    <svg width="100%" viewBox="0 0 700 640" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ae2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#3a3a2a" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1: Screening -->
+      <rect x="200" y="10" width="300" height="48" rx="8" fill="#2d6a2d"/>
+      <text x="350" y="30" text-anchor="middle" fill="#e8f5e8" font-size="13" font-weight="600">1. SCREENING</text>
+      <text x="350" y="48" text-anchor="middle" fill="#a8d5a8" font-size="10">Decide if EIA is required for the project</text>
+      <!-- Decision -->
+      <polygon points="350,72 450,98 350,124 250,98" fill="#e8dfc8" stroke="#c8c0a8" stroke-width="1"/>
+      <text x="350" y="95" text-anchor="middle" fill="#3a3a2a" font-size="11">EIA</text>
+      <text x="350" y="111" text-anchor="middle" fill="#3a3a2a" font-size="11">Required?</text>
+      <line x1="350" y1="58" x2="350" y2="72" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae2)"/>
+      <!-- No path -->
+      <line x1="250" y1="98" x2="120" y2="98" stroke="#c86a1a" stroke-width="1.5"/>
+      <text x="183" y="91" fill="#c86a1a" font-size="10">NO</text>
+      <rect x="20" y="82" width="100" height="32" rx="5" fill="#c86a1a"/>
+      <text x="70" y="102" text-anchor="middle" fill="#fff" font-size="10">Proceed without EIA</text>
+      <!-- Yes path -->
+      <line x1="350" y1="124" x2="350" y2="148" stroke="#2d6a2d" stroke-width="1.5" marker-end="url(#ae2)"/>
+      <text x="360" y="140" fill="#2d6a2d" font-size="10">YES</text>
+
+      <!-- Step 2: Scoping -->
+      <rect x="200" y="148" width="300" height="50" rx="8" fill="#5a3e1a"/>
+      <text x="350" y="168" text-anchor="middle" fill="#faf6f0" font-size="13" font-weight="600">2. SCOPING</text>
+      <text x="350" y="185" text-anchor="middle" fill="#d4b896" font-size="10">Define study area, key issues, Terms of Reference (ToR)</text>
+      <line x1="350" y1="198" x2="350" y2="220" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae2)"/>
+
+      <!-- Step 3: Baseline -->
+      <rect x="200" y="220" width="300" height="50" rx="8" fill="#1a4a6a"/>
+      <text x="350" y="240" text-anchor="middle" fill="#eef4fb" font-size="13" font-weight="600">3. BASELINE DATA COLLECTION</text>
+      <text x="350" y="257" text-anchor="middle" fill="#a8d0e8" font-size="10">Air, water, soil, biodiversity, socioeconomics</text>
+      <line x1="350" y1="270" x2="350" y2="292" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae2)"/>
+
+      <!-- Step 4: Impact Prediction -->
+      <rect x="200" y="292" width="300" height="50" rx="8" fill="#8a3a1a"/>
+      <text x="350" y="313" text-anchor="middle" fill="#faf6f0" font-size="13" font-weight="600">4. IMPACT PREDICTION &amp; EVALUATION</text>
+      <text x="350" y="330" text-anchor="middle" fill="#f5b896" font-size="10">Identify, predict, evaluate significant impacts</text>
+      <line x1="350" y1="342" x2="350" y2="364" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae2)"/>
+
+      <!-- Step 5: Mitigation -->
+      <rect x="200" y="364" width="300" height="50" rx="8" fill="#5a1a5a"/>
+      <text x="350" y="384" text-anchor="middle" fill="#f5eef5" font-size="13" font-weight="600">5. MITIGATION MEASURES</text>
+      <text x="350" y="401" text-anchor="middle" fill="#d0a8d0" font-size="10">Propose measures to avoid/reduce/offset impacts</text>
+      <line x1="350" y1="414" x2="350" y2="436" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae2)"/>
+
+      <!-- Step 6: EIA Report -->
+      <rect x="200" y="436" width="300" height="50" rx="8" fill="#c86a1a"/>
+      <text x="350" y="456" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">6. EIA REPORT (EIS)</text>
+      <text x="350" y="473" text-anchor="middle" fill="#fdf0dc" font-size="10">Compile Environmental Impact Statement</text>
+      <line x1="350" y1="486" x2="350" y2="508" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae2)"/>
+
+      <!-- Step 7: Review / Public hearing -->
+      <rect x="200" y="508" width="300" height="50" rx="8" fill="#1a4a6a"/>
+      <text x="350" y="528" text-anchor="middle" fill="#eef4fb" font-size="13" font-weight="600">7. REVIEW &amp; PUBLIC HEARING</text>
+      <text x="350" y="545" text-anchor="middle" fill="#a8d0e8" font-size="10">Expert appraisal, public consultation, SEAC/EAC</text>
+      <line x1="350" y1="558" x2="350" y2="580" stroke="#3a3a2a" stroke-width="1.5" marker-end="url(#ae2)"/>
+
+      <!-- Step 8: Decision -->
+      <polygon points="350,580 470,604 350,628 230,604" fill="#e8dfc8" stroke="#c8c0a8" stroke-width="1"/>
+      <text x="350" y="601" text-anchor="middle" fill="#3a3a2a" font-size="11">Decision</text>
+      <text x="350" y="617" text-anchor="middle" fill="#3a3a2a" font-size="11">by MoEF/SEIAA</text>
+      <!-- Approve -->
+      <line x1="470" y1="604" x2="580" y2="604" stroke="#2d6a2d" stroke-width="1.5" marker-end="url(#ae2)"/>
+      <text x="525" y="597" fill="#2d6a2d" font-size="10">APPROVED</text>
+      <rect x="580" y="589" width="100" height="30" rx="5" fill="#2d6a2d"/>
+      <text x="630" y="609" text-anchor="middle" fill="#fff" font-size="10">Environmental Clearance + Monitoring</text>
+      <!-- Reject -->
+      <line x1="230" y1="604" x2="120" y2="604" stroke="#c86a1a" stroke-width="1.5" marker-end="url(#ae2)"/>
+      <text x="175" y="597" fill="#c86a1a" font-size="10">REJECTED</text>
+      <rect x="20" y="589" width="100" height="30" rx="5" fill="#c86a1a"/>
+      <text x="70" y="609" text-anchor="middle" fill="#fff" font-size="10">Revise or Abandon project</text>
+
+      <!-- Monitoring feedback -->
+      <rect x="590" y="638" width="100" height="0" rx="0"/>
+    </svg>
+  </div>
+
+  <h3>Key Methods Used in Impact Prediction</h3>
+  <table class="tbl">
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td><strong>Leopold Matrix</strong></td><td>Grid of project actions vs environmental components; magnitude and importance scored 1–10</td></tr>
+    <tr><td><strong>Checklist method</strong></td><td>Prepared list of environmental parameters checked against the project</td></tr>
+    <tr><td><strong>Network/flowchart</strong></td><td>Shows cause-effect chains of project activities on environment</td></tr>
+    <tr><td><strong>Overlay mapping (GIS)</strong></td><td>Maps of sensitive areas overlaid with project footprint</td></tr>
+    <tr><td><strong>Mathematical modelling</strong></td><td>Dispersion models for air/water pollution prediction</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 6: SOLID WASTE MANAGEMENT
+═══════════════════════════════════ -->
+<div id="t6" class="section theme-rust">
+  <div class="sec-tag">Topic 6 — Waste Management</div>
+  <h2 class="section">Solid Waste Management</h2>
+  <p class="lead">Solid waste management (SWM) encompasses the collection, transportation, processing, recycling, and disposal of solid waste in a way that is environmentally responsible and economically effective.</p>
+
+  <h3>Classification of Solid Waste</h3>
+  <table class="tbl">
+    <tr><th>Type</th><th>Source</th><th>Examples</th></tr>
+    <tr><td><strong>Municipal Solid Waste (MSW)</strong></td><td>Households, markets</td><td>Food waste, paper, plastic, glass, metals</td></tr>
+    <tr><td><strong>Industrial Waste</strong></td><td>Factories</td><td>Scrap metal, chemicals, slag, ash</td></tr>
+    <tr><td><strong>Biomedical / Hospital Waste</strong></td><td>Hospitals, clinics</td><td>Sharps, body parts, infectious waste</td></tr>
+    <tr><td><strong>Hazardous Waste</strong></td><td>Industry, mining</td><td>Solvents, pesticides, heavy metal waste</td></tr>
+    <tr><td><strong>E-Waste</strong></td><td>Electronics</td><td>PCBs, batteries, CRTs, phones</td></tr>
+    <tr><td><strong>Agricultural Waste</strong></td><td>Farms</td><td>Crop residue, animal manure, pesticide containers</td></tr>
+  </table>
+
+  <h3>Hierarchy: 3R → 5R</h3>
+  <div class="dcard">
+    <div class="dtitle">Waste management hierarchy (most preferred → least preferred)</div>
+    <svg width="100%" viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="350,20 630,240 70,240" fill="none" stroke="#c8c0a8" stroke-width="1"/>
+      <!-- Refuse -->
+      <polygon points="350,20 392,80 308,80" fill="#2d6a2d"/>
+      <text x="350" y="57" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">REFUSE</text>
+
+      <!-- Reduce -->
+      <polygon points="308,80 392,80 432,140 268,140" fill="#5a8a2a"/>
+      <text x="350" y="115" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">REDUCE</text>
+
+      <!-- Reuse -->
+      <polygon points="268,140 432,140 472,200 228,200" fill="#8a6a2a"/>
+      <text x="350" y="175" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">REUSE</text>
+
+      <!-- Recycle -->
+      <polygon points="228,200 472,200 512,240 188,240" fill="#c86a1a"/>
+      <text x="350" y="225" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">RECYCLE → RECOVER → DISPOSE</text>
+
+      <!-- Labels right -->
+      <text x="660" y="60" fill="#2d6a2d" font-size="10" font-weight="600">Most preferred</text>
+      <text x="660" y="78" fill="#2d6a2d" font-size="9">Don't buy/use unnecessary items</text>
+
+      <text x="660" y="115" fill="#5a8a2a" font-size="10">Minimize consumption &amp; packaging</text>
+
+      <text x="660" y="170" fill="#8a6a2a" font-size="10">Use items more than once</text>
+
+      <text x="660" y="220" fill="#c86a1a" font-size="10">Least preferred</text>
+      <text x="660" y="235" fill="#c86a1a" font-size="9">Landfill as last resort</text>
+    </svg>
+  </div>
+
+  <h3>Disposal and Treatment Methods</h3>
+
+  <h4>1. Sanitary Landfill</h4>
+  <p>Waste is spread in thin layers, compacted, and covered with soil daily. Located away from water bodies. Lined with clay/HDPE membrane to prevent leachate contamination. Leachate collection and landfill gas (methane) recovery systems installed. Modern lined landfills are the most common disposal method globally.</p>
+
+  <h4>2. Incineration</h4>
+  <p>Controlled high-temperature burning (850–1100°C). Reduces waste volume by 70–90%. Generates energy (Waste-to-Energy). Controlled emission of toxic gases required (scrubbers, filters). Used especially for biomedical and hazardous waste.</p>
+
+  <h4>3. Composting</h4>
+  <p>Biological decomposition of organic waste by microorganisms under aerobic conditions. Produces humus-rich compost usable as soil conditioner. Types: windrow composting (outdoor piles), vermicomposting (using earthworms), and in-vessel composting (enclosed reactors).</p>
+
+  <h4>4. Vermicomposting</h4>
+  <p>Organic waste fed to earthworms (Eisenia fetida). Earthworms convert waste into vermicast — dark, nutrient-rich, moisture-retaining compost. Faster than conventional composting; no odour.</p>
+
+  <h4>5. Bioremediation / Biogas</h4>
+  <p>Anaerobic digestion in biogas plants produces methane (60–70%) for cooking/electricity and digestate as fertilizer. Suitable for food waste, agricultural waste, and sewage sludge.</p>
+
+  <h4>6. Recycling</h4>
+  <p>Recovery of materials (glass, metal, paper, plastic) for reprocessing. Reduces raw material extraction, energy use, and landfill load. Requires proper source segregation (wet vs dry waste).</p>
+
+  <table class="tbl">
+    <tr><th>Method</th><th>Best For</th><th>Advantage</th><th>Disadvantage</th></tr>
+    <tr><td>Sanitary Landfill</td><td>Non-recyclable waste</td><td>Simple; handles all types</td><td>Needs large land; long-term leachate risk</td></tr>
+    <tr><td>Incineration</td><td>Medical, hazardous</td><td>Volume reduction; energy recovery</td><td>Air pollution; costly</td></tr>
+    <tr><td>Composting</td><td>Food/garden waste</td><td>Produces soil conditioner</td><td>Slow; needs segregation</td></tr>
+    <tr><td>Biogas</td><td>Organic/food waste</td><td>Energy + fertilizer</td><td>Needs consistent feed</td></tr>
+    <tr><td>Recycling</td><td>Paper, plastic, metal</td><td>Saves resources &amp; energy</td><td>Requires sorting infrastructure</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 7: VALUES OF BIODIVERSITY
+═══════════════════════════════════ -->
+<div id="t7" class="section theme-green">
+  <div class="sec-tag">Topic 7 — Biodiversity</div>
+  <h2 class="section">Values of Biodiversity</h2>
+  <p class="lead">Biodiversity provides humanity with a vast range of goods and services. These values can be classified into use values and non-use values.</p>
+
+  <div class="def-grid">
+    <div class="callout"><strong>Direct Use Value:</strong> Direct benefits humans receive by consuming biodiversity — food, medicine, timber, fibre, etc.</div>
+    <div class="callout"><strong>Indirect Use Value:</strong> Services ecosystems provide without direct harvesting — pollination, water purification, climate regulation.</div>
+    <div class="callout"><strong>Option Value:</strong> Keeping biodiversity available for future use — potential medicines, crops, biotechnology.</div>
+    <div class="callout"><strong>Existence Value:</strong> Value of knowing a species/ecosystem exists, even if never used directly.</div>
+  </div>
+
+  <h3>Detailed Classification</h3>
+  <table class="tbl">
+    <tr><th>Value Type</th><th>Category</th><th>Description &amp; Examples</th></tr>
+    <tr><td rowspan="4"><strong>Direct Use Value</strong></td><td>Food</td><td>~80,000 plant species edible; rice, wheat, maize from wild relatives; bushmeat, fish</td></tr>
+    <tr><td>Medicine</td><td>~25% of pharmaceuticals from plant extracts (quinine, morphine, taxol); 80% of developing-world medicine from nature</td></tr>
+    <tr><td>Industrial materials</td><td>Timber, rubber, cotton, dyes, perfumes, waxes, resins</td></tr>
+    <tr><td>Scientific/aesthetic</td><td>Research model organisms (Drosophila, E. coli); tourism (wildlife watching, ecotourism)</td></tr>
+    <tr><td rowspan="4"><strong>Indirect Use Value</strong></td><td>Ecosystem services</td><td>Pollination (one-third of human food), seed dispersal, pest control by natural predators</td></tr>
+    <tr><td>Water services</td><td>Forests regulate water flow; mangroves protect coastlines; wetlands filter pollutants</td></tr>
+    <tr><td>Climate regulation</td><td>Forests sequester CO₂; peatlands store carbon; ocean phytoplankton produce O₂</td></tr>
+    <tr><td>Nutrient cycling</td><td>Decomposers release N, P, K; nitrogen-fixing bacteria enrich soil</td></tr>
+    <tr><td><strong>Option Value</strong></td><td>Future use</td><td>Unknown compounds in unexplored species; genetic banks for crop improvement; potential anti-cancer drugs</td></tr>
+    <tr><td><strong>Ethical/Existence Value</strong></td><td>Intrinsic</td><td>Every species has the right to exist (bioethics); Gandhian/stewardship view</td></tr>
+    <tr><td><strong>Cultural/Spiritual</strong></td><td>Socio-cultural</td><td>Sacred groves (India's <em>devaravana</em>); totem animals; religious plants (tulsi, peepal)</td></tr>
+    <tr><td><strong>Bequest Value</strong></td><td>Intergenerational</td><td>Preserving biodiversity for future generations</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Economic value:</strong> R. Costanza et al. (1997) estimated the world's ecosystem services at $33 trillion/year — greater than the global GDP at the time. Biodiversity underpins ALL ecosystem services.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 8: LEVELS OF BIODIVERSITY
+═══════════════════════════════════ -->
+<div id="t8" class="section theme-green">
+  <div class="sec-tag">Topic 8 — Biodiversity</div>
+  <h2 class="section">Levels of Biodiversity</h2>
+  <p class="lead">Biodiversity is organized at three fundamental levels: genetic, species, and ecosystem. Together they represent the full range of biological variety on Earth.</p>
+
+  <div class="dcard">
+    <div class="dtitle">Three levels of biodiversity</div>
+    <svg width="100%" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+      <!-- Genetic diversity -->
+      <rect x="20" y="20" width="200" height="200" rx="10" fill="#1a3a1a" stroke="none"/>
+      <rect x="20" y="20" width="200" height="36" rx="10" fill="#2d6a2d" stroke="none"/>
+      <rect x="20" y="48" width="200" height="8" rx="0" fill="#2d6a2d"/>
+      <text x="120" y="44" text-anchor="middle" fill="#e8f5e8" font-size="13" font-weight="600">GENETIC DIVERSITY</text>
+      <text x="120" y="80" text-anchor="middle" fill="#a8d5a8" font-size="11">Variation in genes</text>
+      <text x="120" y="97" text-anchor="middle" fill="#a8d5a8" font-size="11">within a species</text>
+      <text x="120" y="120" text-anchor="middle" fill="#a8d5a8" font-size="10">• DNA sequence variation</text>
+      <text x="120" y="136" text-anchor="middle" fill="#a8d5a8" font-size="10">• Allelic diversity</text>
+      <text x="120" y="152" text-anchor="middle" fill="#a8d5a8" font-size="10">• Adaptation potential</text>
+      <text x="120" y="168" text-anchor="middle" fill="#a8d5a8" font-size="10">• Example: 100,000 rice</text>
+      <text x="120" y="182" text-anchor="middle" fill="#a8d5a8" font-size="10">  varieties in India</text>
+      <text x="120" y="200" text-anchor="middle" fill="#4a8a4a" font-size="9">Measured by: allele frequency,</text>
+      <text x="120" y="213" text-anchor="middle" fill="#4a8a4a" font-size="9">heterozygosity indices</text>
+
+      <!-- Species diversity -->
+      <rect x="250" y="20" width="200" height="200" rx="10" fill="#1a3a3a" stroke="none"/>
+      <rect x="250" y="20" width="200" height="36" rx="10" fill="#1a5a5a" stroke="none"/>
+      <rect x="250" y="48" width="200" height="8" rx="0" fill="#1a5a5a"/>
+      <text x="350" y="44" text-anchor="middle" fill="#e8f5f5" font-size="13" font-weight="600">SPECIES DIVERSITY</text>
+      <text x="350" y="80" text-anchor="middle" fill="#a8d5d5" font-size="11">Variety of species in an</text>
+      <text x="350" y="97" text-anchor="middle" fill="#a8d5d5" font-size="11">area or ecosystem</text>
+      <text x="350" y="120" text-anchor="middle" fill="#a8d5d5" font-size="10">• Species richness (no. of sp.)</text>
+      <text x="350" y="136" text-anchor="middle" fill="#a8d5d5" font-size="10">• Species evenness</text>
+      <text x="350" y="152" text-anchor="middle" fill="#a8d5d5" font-size="10">• Alpha, beta, gamma div.</text>
+      <text x="350" y="168" text-anchor="middle" fill="#a8d5d5" font-size="10">• ~8.7 million species on Earth</text>
+      <text x="350" y="184" text-anchor="middle" fill="#a8d5d5" font-size="10">  (only ~1.9 M described)</text>
+      <text x="350" y="200" text-anchor="middle" fill="#4a8a8a" font-size="9">Measured by: Shannon index,</text>
+      <text x="350" y="213" text-anchor="middle" fill="#4a8a8a" font-size="9">Simpson's index</text>
+
+      <!-- Ecosystem diversity -->
+      <rect x="480" y="20" width="200" height="200" rx="10" fill="#1a2a3a" stroke="none"/>
+      <rect x="480" y="20" width="200" height="36" rx="10" fill="#1a4a6a" stroke="none"/>
+      <rect x="480" y="48" width="200" height="8" rx="0" fill="#1a4a6a"/>
+      <text x="580" y="44" text-anchor="middle" fill="#e8f2f8" font-size="13" font-weight="600">ECOSYSTEM DIVERSITY</text>
+      <text x="580" y="80" text-anchor="middle" fill="#a8d0e8" font-size="11">Variety of ecosystems</text>
+      <text x="580" y="97" text-anchor="middle" fill="#a8d0e8" font-size="11">in a region</text>
+      <text x="580" y="120" text-anchor="middle" fill="#a8d0e8" font-size="10">• Habitats &amp; biomes</text>
+      <text x="580" y="136" text-anchor="middle" fill="#a8d0e8" font-size="10">• Community composition</text>
+      <text x="580" y="152" text-anchor="middle" fill="#a8d0e8" font-size="10">• Forest, wetland, desert,</text>
+      <text x="580" y="166" text-anchor="middle" fill="#a8d0e8" font-size="10">  coral reef, grassland</text>
+      <text x="580" y="184" text-anchor="middle" fill="#a8d0e8" font-size="10">• India has 10 biogeographic</text>
+      <text x="580" y="198" text-anchor="middle" fill="#a8d0e8" font-size="10">  zones</text>
+      <text x="580" y="213" text-anchor="middle" fill="#6a8aaa" font-size="9">Measured by: landscape</text>
+      <text x="580" y="226" text-anchor="middle" fill="#6a8aaa" font-size="9">diversity indices</text>
+    </svg>
+  </div>
+
+  <h3>Sub-categories of Species Diversity</h3>
+  <table class="tbl">
+    <tr><th>Type</th><th>Definition</th><th>Scope</th></tr>
+    <tr><td><strong>α (Alpha) diversity</strong></td><td>Species richness within a single habitat or community</td><td>Local ecosystem</td></tr>
+    <tr><td><strong>β (Beta) diversity</strong></td><td>Change in species composition between habitats (turnover)</td><td>Between habitats</td></tr>
+    <tr><td><strong>γ (Gamma) diversity</strong></td><td>Total species richness across a landscape or region = α × β</td><td>Landscape/region</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>India's biodiversity statistics:</strong> India has &gt;45,000 plant species and &gt;90,000 animal species — 7–8% of world's species on only 2.4% of land area. It has 17 major ecosystems including the Himalayan, Deccan Plateau, Western Ghats, and Sundarbans.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 9: HOTSPOTS OF INDIA
+═══════════════════════════════════ -->
+<div id="t9" class="section theme-green">
+  <div class="sec-tag">Topic 9 — Biodiversity Conservation</div>
+  <h2 class="section">Biodiversity Hotspots of India</h2>
+
+  <div class="defbox">
+    <div class="term">Biodiversity Hotspot</div>
+    <p>A biogeographic region with a significant reservoir of biodiversity under threat. To qualify (Norman Myers, 1988, revised 1999): must contain ≥1,500 endemic vascular plant species AND have lost ≥70% of its original habitat. There are 36 global hotspots covering only 2.3% of Earth's land surface but harbouring &gt;50% of endemic species.</p>
+  </div>
+
+  <p>India is home to parts of <strong>4 of the 36 global biodiversity hotspots</strong>:</p>
+
+  <div class="dcard">
+    <div class="dtitle">India's four biodiversity hotspots</div>
+    <svg width="100%" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Western Ghats -->
+      <rect x="20" y="20" width="320" height="140" rx="8" fill="#1a3a1a" stroke="#4a8a4a" stroke-width="0.5"/>
+      <rect x="20" y="20" width="320" height="36" rx="8" fill="#2d6a2d" stroke="none"/>
+      <rect x="20" y="48" width="320" height="8" rx="0" fill="#2d6a2d" stroke="none"/>
+      <text x="180" y="44" text-anchor="middle" fill="#e8f5e8" font-size="13" font-weight="600">1. WESTERN GHATS</text>
+      <text x="180" y="75" text-anchor="middle" fill="#a8d5a8" font-size="11" font-weight="600">Maharashtra, Goa, Karnataka, Kerala, TN</text>
+      <text x="180" y="93" text-anchor="middle" fill="#a8d5a8" font-size="10">• 5,000+ flowering plant species</text>
+      <text x="180" y="108" text-anchor="middle" fill="#a8d5a8" font-size="10">• 139 mammal species (Lion-tailed macaque)</text>
+      <text x="180" y="123" text-anchor="middle" fill="#a8d5a8" font-size="10">• 508 bird species; 179 amphibian species</text>
+      <text x="180" y="138" text-anchor="middle" fill="#a8d5a8" font-size="10">• High endemism: Nilgiri tahr, Malabar pied hornbill</text>
+      <text x="180" y="153" text-anchor="middle" fill="#4a8a4a" font-size="9">Area: ~160,000 km²  |  Threats: deforestation, encroachment</text>
+
+      <!-- Eastern Himalayas -->
+      <rect x="360" y="20" width="320" height="140" rx="8" fill="#1a2a3a" stroke="#2d7aaa" stroke-width="0.5"/>
+      <rect x="360" y="20" width="320" height="36" rx="8" fill="#1a4a6a" stroke="none"/>
+      <rect x="360" y="48" width="320" height="8" rx="0" fill="#1a4a6a" stroke="none"/>
+      <text x="520" y="44" text-anchor="middle" fill="#e8f2f8" font-size="13" font-weight="600">2. HIMALAYAS (Eastern)</text>
+      <text x="520" y="75" text-anchor="middle" fill="#a8d0e8" font-size="11" font-weight="600">Northeastern India, Nepal, Bhutan, Tibet</text>
+      <text x="520" y="93" text-anchor="middle" fill="#a8d0e8" font-size="10">• 10,000 plant species; 163 globally threatened species</text>
+      <text x="520" y="108" text-anchor="middle" fill="#a8d0e8" font-size="10">• Snow leopard, red panda, Indian bison</text>
+      <text x="520" y="123" text-anchor="middle" fill="#a8d0e8" font-size="10">• High endemism in orchids, rhododendrons</text>
+      <text x="520" y="138" text-anchor="middle" fill="#a8d0e8" font-size="10">• Trans-Himalayan, alpine, subtropical zones</text>
+      <text x="520" y="153" text-anchor="middle" fill="#4a7aaa" font-size="9">Threats: hydroelectric dams, tourism, climate change</text>
+
+      <!-- Indo-Burma -->
+      <rect x="20" y="178" width="320" height="140" rx="8" fill="#2a1a3a" stroke="#8a50a8" stroke-width="0.5"/>
+      <rect x="20" y="178" width="320" height="36" rx="8" fill="#5a1a5a" stroke="none"/>
+      <rect x="20" y="206" width="320" height="8" rx="0" fill="#5a1a5a" stroke="none"/>
+      <text x="180" y="202" text-anchor="middle" fill="#f5eef5" font-size="13" font-weight="600">3. INDO-BURMA</text>
+      <text x="180" y="233" text-anchor="middle" fill="#d0a8d0" font-size="11" font-weight="600">NE India: Arunachal, Mizoram, Manipur</text>
+      <text x="180" y="251" text-anchor="middle" fill="#d0a8d0" font-size="10">• 13,500 plant species; 1,260+ bird species</text>
+      <text x="180" y="266" text-anchor="middle" fill="#d0a8d0" font-size="10">• Hoolock gibbon, Irrawaddy dolphin</text>
+      <text x="180" y="281" text-anchor="middle" fill="#d0a8d0" font-size="10">• Largest river system hotspot in Asia</text>
+      <text x="180" y="296" text-anchor="middle" fill="#d0a8d0" font-size="10">• 1,400 endemic plants; 70 endemic freshwater fish</text>
+      <text x="180" y="311" text-anchor="middle" fill="#8a60a8" font-size="9">Threats: shifting cultivation, logging, hunting</text>
+
+      <!-- Sundaland -->
+      <rect x="360" y="178" width="320" height="140" rx="8" fill="#2a1a1a" stroke="#8a3a1a" stroke-width="0.5"/>
+      <rect x="360" y="178" width="320" height="36" rx="8" fill="#8a3a1a" stroke="none"/>
+      <rect x="360" y="206" width="320" height="8" rx="0" fill="#8a3a1a" stroke="none"/>
+      <text x="520" y="202" text-anchor="middle" fill="#faf6f0" font-size="13" font-weight="600">4. SUNDALAND</text>
+      <text x="520" y="233" text-anchor="middle" fill="#f5b896" font-size="11" font-weight="600">Andaman &amp; Nicobar Islands (India's part)</text>
+      <text x="520" y="251" text-anchor="middle" fill="#f5b896" font-size="10">• Rich coral reefs and mangroves</text>
+      <text x="520" y="266" text-anchor="middle" fill="#f5b896" font-size="10">• Dugong, leatherback sea turtle</text>
+      <text x="520" y="281" text-anchor="middle" fill="#f5b896" font-size="10">• Nicobar pigeon, 220 coral species</text>
+      <text x="520" y="296" text-anchor="middle" fill="#f5b896" font-size="10">• High endemism in isolated islands</text>
+      <text x="520" y="311" text-anchor="middle" fill="#a86a4a" font-size="9">Threats: development, sea-level rise, invasive species</text>
+    </svg>
+  </div>
+
+  <div class="callout">
+    <strong>Why hotspots matter for conservation:</strong> By targeting just 36 hotspots, conservationists can protect a disproportionately large share of Earth's biodiversity. This is the basis for prioritizing resources in international conservation programmes (IUCN, WWF, CI).
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 10: POACHING
+═══════════════════════════════════ -->
+<div id="t10" class="section theme-rust">
+  <div class="sec-tag">Topic 10 — Biodiversity Threats</div>
+  <h2 class="section">Poaching</h2>
+
+  <div class="defbox">
+    <div class="term">Poaching</div>
+    <p>The illegal hunting, capturing, or killing of wild animals or the illegal harvesting of plants, regardless of whether they are protected by law. It is one of the greatest threats to wildlife globally, second only to habitat destruction.</p>
+  </div>
+
+  <h3>What is Poached and Why</h3>
+  <table class="tbl">
+    <tr><th>Species / Product</th><th>Target organs/parts</th><th>Illegal market value</th></tr>
+    <tr><td>Tiger, leopard</td><td>Skin, bones, claws</td><td>Traditional medicine, luxury décor</td></tr>
+    <tr><td>Rhinoceros</td><td>Horns (keratin)</td><td>Traditional medicine, status symbol; $65,000/kg</td></tr>
+    <tr><td>African/Asian elephant</td><td>Ivory tusks</td><td>Carvings, jewellery; $2,100/kg</td></tr>
+    <tr><td>Pangolin</td><td>Scales, meat</td><td>Most trafficked mammal; medicine</td></tr>
+    <tr><td>Sea turtle</td><td>Shells, eggs, meat</td><td>Jewellery, food</td></tr>
+    <tr><td>Exotic birds</td><td>Live trade (parrots, macaws)</td><td>Pet trade</td></tr>
+    <tr><td>Medicinal plants</td><td>Whole plants/bark/root</td><td>Herbal industry (illegal harvest)</td></tr>
+    <tr><td>Shark</td><td>Fins</td><td>Shark fin soup; $400/kg</td></tr>
+  </table>
+
+  <h3>Causes of Poaching</h3>
+  <ul class="pts">
+    <li><strong>Poverty:</strong> Local communities with no alternative livelihood resort to poaching for income.</li>
+    <li><strong>High black market demand:</strong> Traditional medicine (East Asia), exotic pet trade, luxury goods.</li>
+    <li><strong>Weak enforcement:</strong> Insufficient rangers, corruption, porous borders in biodiverse developing nations.</li>
+    <li><strong>Conflict zones:</strong> Civil unrest makes patrolling protected areas impossible (e.g., Congo basin).</li>
+    <li><strong>Organized crime:</strong> International wildlife trafficking networks with sophisticated logistics.</li>
+    <li><strong>Cultural practices:</strong> Bush meat consumption; traditional beliefs in healing powers.</li>
+  </ul>
+
+  <h3>Effects of Poaching</h3>
+  <ul class="pts">
+    <li><strong>Species extinction:</strong> Northern white rhino (functionally extinct); Javan tiger (extinct) — poaching major cause.</li>
+    <li><strong>Disruption of ecosystems:</strong> Removal of apex predators (tigers) causes trophic cascades — prey species overpopulate, overgraze, collapse vegetation.</li>
+    <li><strong>Disease spillover:</strong> Wildlife trafficking creates pathways for zoonotic disease (e.g., SARS, Covid-19 link to wet markets).</li>
+    <li><strong>Genetic erosion:</strong> Selective removal of large-tusked elephants reduces genetic diversity.</li>
+    <li><strong>Economic impact:</strong> Undermines ecotourism revenue for local communities and governments.</li>
+    <li><strong>Financial crime:</strong> Wildlife trade (est. $20 billion/year) funds organized crime and armed groups.</li>
+  </ul>
+
+  <h3>Control Measures</h3>
+  <ul class="pts">
+    <li><strong>Legal framework:</strong> Wildlife Protection Act 1972 (India) — Schedule I (highest protection), trade banned. CITES — international treaty controlling cross-border wildlife trade.</li>
+    <li><strong>Anti-poaching squads:</strong> Forest guards, rapid response units, night patrols in Protected Areas.</li>
+    <li><strong>Technology:</strong> Camera traps, drones, satellite tracking of endangered animals, DNA databases to trace trafficked products.</li>
+    <li><strong>Community involvement:</strong> Eco-development committees, Joint Forest Management — give communities stake in conservation.</li>
+    <li><strong>Demand reduction:</strong> Awareness campaigns in consumer countries (China, Vietnam, USA) to reduce demand for wildlife products.</li>
+    <li><strong>International cooperation:</strong> INTERPOL Environment Security Unit; bilateral agreements between source and destination countries.</li>
+    <li><strong>Rehabilitation:</strong> Rescue, medical care, and release of confiscated wild animals.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>India's progress:</strong> Project Tiger (1973) brought tiger population from ~1,800 to &gt;3,000. Operation Thunderbird and Operation Wildnet have busted major pangolin and big-cat trafficking networks.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 11: CARBON TERMS
+═══════════════════════════════════ -->
+<div id="t11" class="section theme-blue">
+  <div class="sec-tag">Topic 11 — Climate Change</div>
+  <h2 class="section">Carbon Credit, Carbon Footprint, Carbon Sequestration</h2>
+
+  <div class="def-grid">
+    <div class="defbox">
+      <div class="term">Carbon Credit</div>
+      <p>A tradeable permit representing the right to emit one metric tonne of CO₂ (or equivalent greenhouse gas). Part of the "cap-and-trade" mechanism under the Kyoto Protocol and the Paris Agreement. Companies that reduce emissions below their cap can sell excess credits; those exceeding limits must buy credits.</p>
+    </div>
+    <div class="defbox">
+      <div class="term">Carbon Footprint</div>
+      <p>The total greenhouse gases (expressed as CO₂ equivalent — CO₂e) emitted directly or indirectly by an individual, organization, product, or event over a given period. Includes Scope 1 (direct), Scope 2 (purchased energy), and Scope 3 (value chain) emissions.</p>
+    </div>
+    <div class="defbox">
+      <div class="term">Carbon Sequestration</div>
+      <p>The process of capturing and storing atmospheric CO₂ to reduce its concentration. Can be biological (photosynthesis by forests, wetlands, soils) or technological (Carbon Capture and Storage — CCS). A key strategy to mitigate climate change.</p>
+    </div>
+  </div>
+
+  <h3>Carbon Credit — How it works</h3>
+  <div class="dcard">
+    <div class="dtitle">Cap-and-trade carbon credit mechanism</div>
+    <svg width="100%" viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cap line -->
+      <line x1="40" y1="70" x2="660" y2="70" stroke="#c86a1a" stroke-width="2" stroke-dasharray="8,4"/>
+      <text x="350" y="63" text-anchor="middle" fill="#c86a1a" font-size="11" font-weight="600">Government-set CAP (e.g., 100 tonnes CO₂ per company)</text>
+
+      <!-- Company A: below cap -->
+      <rect x="60" y="100" width="220" height="80" rx="8" fill="#1a3a1a" stroke="#4a8a4a" stroke-width="0.5"/>
+      <text x="170" y="120" text-anchor="middle" fill="#e8f5e8" font-size="12" font-weight="600">Company A</text>
+      <text x="170" y="138" text-anchor="middle" fill="#a8d5a8" font-size="10">Emits only 70 tonnes</text>
+      <text x="170" y="154" text-anchor="middle" fill="#a8d5a8" font-size="10">30 tonne SURPLUS</text>
+      <text x="170" y="170" text-anchor="middle" fill="#4a8a4a" font-size="10">Can SELL 30 carbon credits</text>
+      <!-- Surplus arrow up -->
+      <rect x="120" y="80" width="100" height="20" rx="3" fill="#2d6a2d" opacity="0.6"/>
+      <text x="170" y="94" text-anchor="middle" fill="#e8f5e8" font-size="9">70 t (below cap)</text>
+
+      <!-- Carbon market in centre -->
+      <rect x="295" y="95" width="110" height="60" rx="6" fill="#c86a1a"/>
+      <text x="350" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">CARBON</text>
+      <text x="350" y="133" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">MARKET</text>
+      <text x="350" y="148" text-anchor="middle" fill="#fdf0dc" font-size="9">$20–100 per credit</text>
+
+      <!-- Company B: above cap -->
+      <rect x="420" y="100" width="220" height="80" rx="8" fill="#3a1a1a" stroke="#8a3a1a" stroke-width="0.5"/>
+      <text x="530" y="120" text-anchor="middle" fill="#faf6f0" font-size="12" font-weight="600">Company B</text>
+      <text x="530" y="138" text-anchor="middle" fill="#f5b896" font-size="10">Emits 130 tonnes</text>
+      <text x="530" y="154" text-anchor="middle" fill="#f5b896" font-size="10">30 tonne DEFICIT</text>
+      <text x="530" y="170" text-anchor="middle" fill="#c86a1a" font-size="10">Must BUY 30 carbon credits</text>
+      <!-- Deficit -->
+      <rect x="480" y="55" width="100" height="20" rx="3" fill="#8a3a1a" opacity="0.7"/>
+      <text x="530" y="69" text-anchor="middle" fill="#faf6f0" font-size="9">130 t (above cap)</text>
+      <line x1="530" y1="70" x2="530" y2="100" stroke="#8a3a1a" stroke-width="1.5"/>
+
+      <!-- Arrows between companies and market -->
+      <line x1="280" y1="140" x2="295" y2="125" stroke="#4a8a4a" stroke-width="1.5" marker-end="url(#ae2)"/>
+      <line x1="405" y1="125" x2="420" y2="140" stroke="#8a3a1a" stroke-width="1.5" marker-end="url(#ae2)"/>
+
+      <text x="350" y="200" text-anchor="middle" fill="#6a6a5a" font-size="11">Net result: same emissions cap maintained, but economic efficiency maximized</text>
+    </svg>
+  </div>
+
+  <h3>Carbon Footprint — Sources and Scope</h3>
+  <table class="tbl">
+    <tr><th>Scope</th><th>Category</th><th>Examples</th></tr>
+    <tr><td><strong>Scope 1 — Direct</strong></td><td>Own operations</td><td>Fuel burnt in company vehicles and boilers</td></tr>
+    <tr><td><strong>Scope 2 — Indirect</strong></td><td>Purchased energy</td><td>Electricity bought from grid (coal-fired)</td></tr>
+    <tr><td><strong>Scope 3 — Value chain</strong></td><td>Supply chain + end use</td><td>Raw materials, transport, customer product use, disposal</td></tr>
+  </table>
+  <div class="formula">Global average personal carbon footprint ≈ 4 tonnes CO₂e/year. Target to limit warming to 1.5°C: ≤ 2 tonnes CO₂e/person/year by 2050.</div>
+
+  <h3>Carbon Sequestration — Methods</h3>
+  <table class="tbl">
+    <tr><th>Method</th><th>How it works</th><th>Capacity</th></tr>
+    <tr><td><strong>Biological — Forests</strong></td><td>Photosynthesis absorbs CO₂; stored in biomass and soil</td><td>Tropical forests: 250 t CO₂/ha</td></tr>
+    <tr><td><strong>Biological — Oceans</strong></td><td>Phytoplankton fix CO₂; organic matter sinks to deep ocean</td><td>Oceans absorb ~25% of annual CO₂ emissions</td></tr>
+    <tr><td><strong>Biological — Wetlands/Peat</strong></td><td>Slow decomposition stores carbon for millennia</td><td>Peatlands hold 2× carbon of all forests combined</td></tr>
+    <tr><td><strong>Technological — CCS</strong></td><td>CO₂ captured from power plant exhaust, compressed, injected into geological formations</td><td>Potential: billions of tonnes/year</td></tr>
+    <tr><td><strong>Biochar</strong></td><td>Crop residue pyrolysed; stable carbon added to soil</td><td>500–900 years storage; improves soil fertility</td></tr>
+    <tr><td><strong>BECCS</strong></td><td>Bioenergy + CCS: burn biomass for energy, capture CO₂ emissions → net negative</td><td>Theoretically 10 Gt CO₂/year by 2050</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════
+     TOPIC 12: NOISE POLLUTION
+═══════════════════════════════════ -->
+<div id="t12" class="section theme-plum">
+  <div class="sec-tag">Topic 12 — Pollution</div>
+  <h2 class="section">Noise Pollution</h2>
+
+  <div class="defbox">
+    <div class="term">Noise Pollution</div>
+    <p>Any unwanted, excessive, or disturbing sound in the environment that causes adverse effects on human health, wildlife, and ecosystems. Sound is measured in decibels (dB). Noise above 85 dB sustained exposure causes hearing damage. The WHO defines noise pollution as any environmental noise that impairs well-being.</p>
+  </div>
+
+  <div class="formula">Sound Intensity Level (dB) = 10 × log₁₀ (I / I₀)  &nbsp;&nbsp; where I₀ = 10⁻¹² W/m² (threshold of hearing)</div>
+
+  <h3>Permissible Noise Levels (India — Noise Pollution Rules, 2000)</h3>
+  <table class="tbl">
+    <tr><th>Area</th><th>Day (6 AM–10 PM)</th><th>Night (10 PM–6 AM)</th></tr>
+    <tr><td>Industrial</td><td>75 dB(A)</td><td>70 dB(A)</td></tr>
+    <tr><td>Commercial</td><td>65 dB(A)</td><td>55 dB(A)</td></tr>
+    <tr><td>Residential</td><td>55 dB(A)</td><td>45 dB(A)</td></tr>
+    <tr><td>Silence zone (hospitals, schools)</td><td>50 dB(A)</td><td>40 dB(A)</td></tr>
+  </table>
+
+  <h3>Sources of Noise Pollution</h3>
+
+  <div class="dcard">
+    <div class="dtitle">Sources of noise pollution</div>
+    <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- Transport -->
+      <rect x="20" y="20" width="200" height="110" rx="8" fill="#2a1a3a" stroke="#8a50a8" stroke-width="0.5"/>
+      <text x="120" y="42" text-anchor="middle" fill="#f5eef5" font-size="12" font-weight="600">TRANSPORT</text>
+      <text x="120" y="60" text-anchor="middle" fill="#d0a8d0" font-size="10">• Road traffic (70–90 dB)</text>
+      <text x="120" y="76" text-anchor="middle" fill="#d0a8d0" font-size="10">• Railways (95 dB)</text>
+      <text x="120" y="92" text-anchor="middle" fill="#d0a8d0" font-size="10">• Aircraft (100–130 dB)</text>
+      <text x="120" y="108" text-anchor="middle" fill="#d0a8d0" font-size="10">• Horns, sirens</text>
+      <text x="120" y="122" text-anchor="middle" fill="#8a60a8" font-size="9">Largest urban source</text>
+
+      <!-- Industrial -->
+      <rect x="240" y="20" width="200" height="110" rx="8" fill="#3a1a1a" stroke="#8a3a1a" stroke-width="0.5"/>
+      <text x="340" y="42" text-anchor="middle" fill="#faf6f0" font-size="12" font-weight="600">INDUSTRIAL</text>
+      <text x="340" y="60" text-anchor="middle" fill="#f5b896" font-size="10">• Heavy machinery (90–110 dB)</text>
+      <text x="340" y="76" text-anchor="middle" fill="#f5b896" font-size="10">• Compressors, generators</text>
+      <text x="340" y="92" text-anchor="middle" fill="#f5b896" font-size="10">• Drilling, mining (100 dB)</text>
+      <text x="340" y="108" text-anchor="middle" fill="#f5b896" font-size="10">• Factory boilers</text>
+      <text x="340" y="122" text-anchor="middle" fill="#a86a4a" font-size="9">Occupational exposure risk</text>
+
+      <!-- Social/domestic -->
+      <rect x="460" y="20" width="220" height="110" rx="8" fill="#1a2a3a" stroke="#2d7aaa" stroke-width="0.5"/>
+      <text x="570" y="42" text-anchor="middle" fill="#e8f2f8" font-size="12" font-weight="600">SOCIAL / DOMESTIC</text>
+      <text x="570" y="60" text-anchor="middle" fill="#a8d0e8" font-size="10">• Loudspeakers, crackers (140 dB)</text>
+      <text x="570" y="76" text-anchor="middle" fill="#a8d0e8" font-size="10">• Construction (80–100 dB)</text>
+      <text x="570" y="92" text-anchor="middle" fill="#a8d0e8" font-size="10">• Crowds, festivals</text>
+      <text x="570" y="108" text-anchor="middle" fill="#a8d0e8" font-size="10">• Household appliances</text>
+      <text x="570" y="122" text-anchor="middle" fill="#4a7aaa" font-size="9">Temporary but intense spikes</text>
+
+      <!-- dB scale bar -->
+      <text x="350" y="155" text-anchor="middle" fill="#3a3a2a" font-size="11" font-weight="600">Reference Decibel Scale</text>
+
+      <rect x="20" y="163" width="660" height="18" rx="4" fill="none" stroke="#c8c0a8" stroke-width="0.5"/>
+      <!-- Gradient fill segments -->
+      <rect x="20" y="163" width="66" height="18" rx="0" fill="#2d6a2d"/>
+      <rect x="86" y="163" width="66" height="18" fill="#5a8a2a"/>
+      <rect x="152" y="163" width="66" height="18" fill="#8a8a1a"/>
+      <rect x="218" y="163" width="66" height="18" fill="#c86a1a"/>
+      <rect x="284" y="163" width="66" height="18" fill="#c84a1a"/>
+      <rect x="350" y="163" width="66" height="18" fill="#a83a1a"/>
+      <rect x="416" y="163" width="66" height="18" fill="#8a1a1a"/>
+      <rect x="482" y="163" width="66" height="18" fill="#6a1a1a"/>
+      <rect x="548" y="163" width="66" height="18" fill="#3a1a1a"/>
+      <rect x="614" y="163" width="66" height="18" rx="0" fill="#1a1a1a"/>
+
+      <!-- dB labels -->
+      <text x="20" y="198" fill="#2d6a2d" font-size="9" text-anchor="middle">0</text>
+      <text x="53" y="198" fill="#2d6a2d" font-size="9" text-anchor="middle">10</text>
+      <text x="119" y="198" fill="#5a8a2a" font-size="9" text-anchor="middle">20-30</text>
+      <text x="185" y="198" fill="#8a8a1a" font-size="9" text-anchor="middle">40-50</text>
+      <text x="251" y="198" fill="#c86a1a" font-size="9" text-anchor="middle">60-70</text>
+      <text x="317" y="198" fill="#c84a1a" font-size="9" text-anchor="middle">80-85</text>
+      <text x="383" y="198" fill="#a83a1a" font-size="9" text-anchor="middle">90-100</text>
+      <text x="449" y="198" fill="#8a1a1a" font-size="9" text-anchor="middle">110-120</text>
+      <text x="515" y="198" fill="#6a1a1a" font-size="9" text-anchor="middle">130-140</text>
+      <text x="647" y="198" fill="#c8c0a8" font-size="9" text-anchor="middle">160+</text>
+
+      <text x="53" y="215" fill="#6a6a5a" font-size="9" text-anchor="middle">Whisper</text>
+      <text x="185" y="215" fill="#6a6a5a" font-size="9" text-anchor="middle">Normal talk</text>
+      <text x="317" y="215" fill="#c86a1a" font-size="9" text-anchor="middle">Hearing damage</text>
+      <text x="383" y="215" fill="#a83a1a" font-size="9" text-anchor="middle">Heavy traffic</text>
+      <text x="449" y="215" fill="#8a1a1a" font-size="9" text-anchor="middle">Rock concert</text>
+      <text x="515" y="215" fill="#6a1a1a" font-size="9" text-anchor="middle">Crackers</text>
+      <text x="647" y="215" fill="#3a1a1a" font-size="9" text-anchor="middle">Jet engine</text>
+
+      <text x="317" y="250" text-anchor="middle" fill="#8a3a1a" font-size="10" font-weight="600">← Safe range (below 85 dB)   |   Above 85 dB = Hearing damage with sustained exposure →</text>
+    </svg>
+  </div>
+
+  <h3>Effects of Noise Pollution</h3>
+
+  <h4>On Human Health</h4>
+  <table class="tbl">
+    <tr><th>System</th><th>Effect</th><th>Threshold / Mechanism</th></tr>
+    <tr><td>Auditory</td><td>Noise-Induced Hearing Loss (NIHL), tinnitus, deafness</td><td>&gt;85 dB sustained; damage to hair cells in cochlea (permanent)</td></tr>
+    <tr><td>Cardiovascular</td><td>Hypertension, increased heart rate, ischemic heart disease</td><td>Stress response → cortisol and adrenaline release</td></tr>
+    <tr><td>Nervous system</td><td>Sleep disturbance, anxiety, irritability, cognitive impairment</td><td>&gt;40–45 dB at night disrupts sleep cycles</td></tr>
+    <tr><td>Endocrine</td><td>Raised cortisol, hormonal imbalance, immune suppression</td><td>Chronic noise = chronic stress response</td></tr>
+    <tr><td>Reproductive</td><td>Low birth weight, preterm births in highly exposed mothers</td><td>Stress hormones affect fetal development</td></tr>
+    <tr><td>Mental health</td><td>Depression, reduced concentration, burnout</td><td>Reduced productivity; school children near airports score lower</td></tr>
+  </table>
+
+  <h4>On Wildlife</h4>
+  <ul class="pts">
+    <li>Disrupts communication, mating calls, and predator/prey detection in animals.</li>
+    <li>Ocean noise pollution from shipping and sonar causes whale strandings (disorientation).</li>
+    <li>Bird species in urban areas shift call frequency to be heard above traffic noise.</li>
+    <li>Fish avoid spawning grounds near shipping lanes.</li>
+  </ul>
+
+  <h3>Control Measures</h3>
+
+  <h4>At Source</h4>
+  <ul class="pts">
+    <li>Design quieter machinery — proper lubrication, vibration isolation, use of rubber mounts.</li>
+    <li>Electric vehicles to replace internal combustion engines.</li>
+    <li>Restriction of loud activities (construction, firecrackers) to permitted hours.</li>
+    <li>Mandatory noise standards for vehicles (BIS, Euro norms in India).</li>
+    <li>Low-noise aircraft designs; night flight curfews near airports.</li>
+  </ul>
+
+  <h4>Along the Transmission Path</h4>
+  <ul class="pts">
+    <li><strong>Green belts / tree plantations:</strong> A 10 m wide belt of trees reduces noise by 5–8 dB. Preferred: mango, neem, ashoka trees.</li>
+    <li><strong>Noise barriers / walls:</strong> Earth berms or concrete walls along highways absorb and reflect noise.</li>
+    <li><strong>Road surface texture:</strong> Porous asphalt absorbs tyre noise.</li>
+    <li>Underground or covered railway in dense urban areas.</li>
+  </ul>
+
+  <h4>At the Receiver</h4>
+  <ul class="pts">
+    <li>Personal Protective Equipment (PPE): earmuffs, earplugs (NRR rating).</li>
+    <li><strong>Soundproofing buildings:</strong> Double-glazed windows, acoustic panels, heavy curtains.</li>
+    <li>Regular audiometric testing for workers in noisy industries.</li>
+    <li>Rotation of workers to limit exposure time (OSHA: 8h at 90 dB max).</li>
+  </ul>
+
+  <h4>Legal and Administrative Measures</h4>
+  <ul class="pts">
+    <li><strong>India:</strong> Noise Pollution (Regulation and Control) Rules, 2000 under Environment Protection Act 1986.</li>
+    <li>Supreme Court order banning high-decibel loudspeakers at night (2005).</li>
+    <li>CPCB (Central Pollution Control Board) guidelines on ambient noise standards.</li>
+    <li>Zoning: industrial areas away from residential, hospitals in silence zones.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Key formula to remember:</strong> Every 10 dB increase = 10× increase in sound intensity. 85 dB → 95 dB is not a little louder — it is 10 times more intense. This explains why even brief exposure to very loud sounds (140 dB crackers) can cause immediate permanent hearing damage.
+  </div>
+</div>
+
+<div class="divorn">✦ ✦ ✦</div>
+
+<!-- Quick reference summary table -->
+<div style="background:var(--parch);border-radius:10px;padding:1.5rem;margin-top:1rem;">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--sage);text-transform:uppercase;margin-bottom:0.8rem;">Quick Reference Summary</div>
+  <table class="tbl">
+    <tr><th>#</th><th>Topic</th><th>Key Definition / Core Concept</th><th>Must-Remember Terms</th></tr>
+    <tr><td>1</td><td>Ecosystem</td><td>Biotic + abiotic interactions; food chain, web, pyramids</td><td>Trophic levels, 10% law, GFC, DFC</td></tr>
+    <tr><td>2</td><td>Energy flow</td><td>Unidirectional; single channel (H.T. Odum) vs double channel (E.P. Odum)</td><td>GFC, DFC, Respiration losses, 10% law</td></tr>
+    <tr><td>3</td><td>Aquifer</td><td>Underground permeable water-bearing layer; 5 types</td><td>Confined, unconfined, artesian, perched, leaky</td></tr>
+    <tr><td>4</td><td>Sewage treatment</td><td>4 stages: Preliminary → Primary → Secondary → Tertiary</td><td>ASP, trickling filter, BOD, sludge digestion</td></tr>
+    <tr><td>5</td><td>EIA</td><td>Pre-decision environmental assessment; 8-step methodology</td><td>Screening, scoping, Leopold matrix, EIS, MoEF</td></tr>
+    <tr><td>6</td><td>Solid waste</td><td>Refuse → Reduce → Reuse → Recycle → Recover → Dispose</td><td>MSW, incineration, composting, landfill, biogas</td></tr>
+    <tr><td>7</td><td>Biodiversity values</td><td>Direct use, indirect use, option, existence, cultural</td><td>Ecosystem services, intrinsic value, bequest value</td></tr>
+    <tr><td>8</td><td>Levels of biodiversity</td><td>Genetic → Species → Ecosystem diversity</td><td>Alpha, beta, gamma diversity; Shannon index</td></tr>
+    <tr><td>9</td><td>India's hotspots</td><td>4 hotspots: W. Ghats, E. Himalayas, Indo-Burma, Sundaland</td><td>Endemic species, 1500 endemic plants, 70% habitat lost</td></tr>
+    <tr><td>10</td><td>Poaching</td><td>Illegal wildlife trade — 2nd biggest threat after habitat loss</td><td>CITES, WPA 1972, TRAFFIC, Schedule I</td></tr>
+    <tr><td>11</td><td>Carbon terms</td><td>Credit = tradeable permit; Footprint = CO₂e; Sequestration = CO₂ storage</td><td>Cap-and-trade, Scope 1/2/3, CCS, BECCS, biochar</td></tr>
+    <tr><td>12</td><td>Noise pollution</td><td>Unwanted sound &gt;85 dB causes NIHL; source/path/receiver control</td><td>dB, NIHL, green belt, PPE, NPC Rules 2000</td></tr>
+  </table>
+</div>
+
+</div>
+</body>
+</html>

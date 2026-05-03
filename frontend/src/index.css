@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-[#FAFAFC] text-foreground font-body overflow-x-hidden;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-muted/50;
+  }
+}
+
+@layer components {
+  /* Dynamic Mesh Container */
+  .mesh-container {
+    @apply fixed inset-0 w-full h-full -z-10 pointer-events-none overflow-hidden;
+  }
+  
+  .mesh-blob {
+    @apply absolute mix-blend-multiply filter blur-3xl opacity-60;
+    animation: blob 10s infinite;
+    border-radius: 50% 40% 60% 40% / 40% 60% 40% 60%;
+  }
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  .glass-card {
+    @apply relative bg-white/70 backdrop-blur-3xl rounded-3xl border border-white/60;
+    box-shadow: 
+      0 4px 6px -1px rgba(0, 0, 0, 0.02),
+      0 10px 15px -3px rgba(0, 0, 0, 0.04),
+      0 20px 25px -5px rgba(0, 0, 0, 0.02),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card:hover {
+    box-shadow: 
+      0 10px 15px -3px rgba(79, 70, 229, 0.03),
+      0 20px 25px -5px rgba(79, 70, 229, 0.02),
+      0 25px 50px -12px rgba(79, 70, 229, 0.04),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px) scale(1.002);
+  }
+
+  .signal-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium tracking-widest shadow-sm uppercase;
+  }
+
+  .score-ring {
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
